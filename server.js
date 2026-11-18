@@ -1,0 +1,177 @@
+const express = require('express');
+const cors = require('cors');
+const http = require('http');
+const { Server } = require('socket.io');
+const crypto = require('crypto');
+const pool = require('./db');
+require('dotenv').config();
+
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server, { cors: { origin: "*" } });
+
+app.use(express.json());
+app.use(cors());
+
+// Helper function ya hashing PIN bila kutumia bcrypt
+const hashPin = (pin) => {
+    return new Promise((resolve, reject) => {
+        const salt = crypto.randomBytes(16).toString('hex');
+        crypto.scrypt(pin, salt, 64, (err, derivedKey) => {
+            if (err) reject(err);
+            resolve(`${salt}:${derivedKey.toString('hex')}`);
+        });
+    });
+};
+
+// Root route
+app.get('/', (req, res) => {
+    res.json({ status: "success", message: "Betting API Server is running live on Termux!" });
+});
+
+// 1. REGISTER USER ENDPOINT
+app.post('/api/register', async (req, res) => {
+    try {
+        const { phone, pin } = req.body;
+        if (!phone || !pin) {
+            return res.status(400).json({ error: "Phone number and PIN are required" });
+        }
+
+        const hashedPin = await hashPin(pin);
+
+        const newUser = await pool.query(
+            'INSERT INTO users (phone, pin) VALUES ($1, $2) RETURNING id, phone, balance, created_at',
+            [phone, hashedPin]
+        );
+
+        res.status(201).json({
+            message: "User registered successfully",
+            user: newUser.rows[0]
+        });
+    } catch (err) {
+        if (err.code === '23505') {
+            return res.status(400).json({ error: "Phone number already registered" });
+        }
+        console.error(err.message);
+        res.status(500).json({ error: "Server error" });
+    }
+});
+
+// 2. PLACE BET ENDPOINT
+app.post('/api/bet', async (req, res) => {
+    try {
+        const { userId, matchName, odds, stake } = req.body;
+        if (!userId || !matchName || !odds || !stake) {
+            return res.status(400).json({ error: "All fields are required" });
+        }
+
+        // Angalia kama mteja ana pesa za kutosha kwenye wallet
+        const userCheck = await pool.query('SELECT balance FROM users WHERE id = $1', [userId]);
+        if (userCheck.rows.length === 0) {
+            return res.status(404).json({ error: "User not found" });
+        }
+
+        const currentBalance = parseFloat(userCheck.rows[0].balance);
+        if (currentBalance < stake) {
+            return res.status(400).json({ error: "Insufficient balance in wallet"  });
+        }
+
+        const potentialPayout = stake * odds;
+
+        // Anzisha transaction ya kukata pesa na kuweka bet
+        await pool.query('BEGIN');
+        await pool.query('UPDATE users SET balance = balance - $1 WHERE id = $2', [stake, userId]);
+        
+        const newBet = await pool.query(
+            'INSERT INTO bets (user_id, match_name, picked_odds, stake, potential_payout) VALUES ($1, $2, $3, $4, $5) RETURNING *',
+            [userId, matchName, odds, stake, potentialPayout]
+        );
+        
+        await pool.query('COMMIT');
+
+        res.status(201).json({
+            message: "Bet placed successfully!",
+            bet: newBet.rows[0]
+        });
+
+    } catch (err) {
+        await pool.query('ROLLBACK');
+        console.error(err.message);
+        res.status(500).json({ error: "Server error" });
+    }
+});
+
+const axios = require('axios');
+
+// Helper ya kupata M-Pesa Access Token
+const getMpesaAccessToken = async (req, res, next) => {
+    const consumerKey = process.env.MPESA_CONSUMER_KEY;
+    const consumerSecret = process.env.MPESA_CONSUMER_SECRET;
+    const auth = Buffer.from(`${consumerKey}:${consumerSecret}`).toString('base64');
+
+    try {
+        const response = await axios.get('https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials', {
+            headers: { Authorization: `Basic ${auth}` }
+        });
+        req.mpesaAccessToken = response.data.access_token;
+        next();
+    } catch (err) {
+        console.error('M-Pesa Token Error:', err.response?.data || err.message);
+        res.status(500).json({ error: "Failed to connect to M-Pesa API" });
+    }
+};
+
+// 3. M-PESA STK PUSH DEPOSIT ENDPOINT
+app.post('/api/deposit', getMpesaAccessToken, async (req, res) => {
+    try {
+        const { phone, amount, userId } = req.body;
+        if (!phone || !amount || !userId) {
+            return res.status(400).json({ error: "Phone, amount, and userId are required" });
+        }
+
+        const date = new Date();
+        const timestamp = date.getFullYear() +
+            String(date.getMonth() + 1).padStart(2, '0') +
+            String(date.getDate()).padStart(2, '0') +
+            String(date.getHours()).padStart(2, '0') +
+            String(date.getMinutes()).padStart(2, '0') +
+            String(date.getSeconds()).padStart(2, '0');
+
+        const shortCode = process.env.MPESA_SHORTCODE;
+        const passkey = process.env.MPESA_PASSKEY;
+        const password = Buffer.from(shortCode + passkey + timestamp).toString('base64');
+
+        // Format namba ya simu iwe 2547XXXXXXXX
+        const formattedPhone = phone.startsWith('0') ? '254' + phone.slice(1) : phone;
+
+        const stkResponse = await axios.post('https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest', {
+            BusinessShortCode: shortCode,
+            Password: password,
+            Timestamp: timestamp,
+            TransactionType: "CustomerPayBillOnline",
+            Amount: amount,
+            PartyA: formattedPhone,
+            PartyB: shortCode,
+            PhoneNumber: formattedPhone,
+            CallBackURL: process.env.MPESA_CALLBACK_URL,
+            AccountReference: "BettingApp",
+            TransactionDesc: "Wallet Deposit"
+        }, {
+            headers: { Authorization: `Bearer ${req.mpesaAccessToken}` }
+        });
+
+        res.status(200).json({
+            message: "STK Push sent successfully. Please check your phone to enter PIN.",
+            resData: stkResponse.data
+        });
+
+    } catch (err) {
+        console.error('STK Push Error:', err.response?.data || err.message);
+        res.status(500).json({ error: "STK Push request failed" });
+    }
+});
+
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+    console.log(`Server started successfully on port ${PORT}`);
+});
