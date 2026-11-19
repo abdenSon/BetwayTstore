@@ -175,3 +175,72 @@ const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
     console.log(`Server started successfully on port ${PORT}`);
 });
+
+// 4. GET USER PROFILE & WALLET BALANCE
+app.get('/api/profile/:userId', async (req, res) => {
+    try {
+        const { userId } = req.params;
+        const user = await pool.query('SELECT id, phone, balance, created_at FROM users WHERE id = $1', [userId]);
+        
+        if (user.rows.length === 0) {
+            return res.status(404).json({ error: "User not found" });
+        }
+
+        // Chukua historia ya bets na casino za huyu mteja
+        const bets = await pool.query('SELECT * FROM bets WHERE user_id = $1 ORDER BY created_at DESC LIMIT 5', [userId]);
+        const casino = await pool.query('SELECT * FROM casino_bets WHERE user_id = $1 ORDER BY created_at DESC LIMIT 5', [userId]);
+
+        res.json({
+            profile: user.rows[0],
+            recent_sports_bets: bets.rows,
+            recent_casino_games: casino.rows
+        });
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ error: "Server error" });
+    }
+});
+
+// 5. CASINO GAME ENDPOINT (Mfano: Aviator / Crash au Dice Roll)
+app.post('/api/casino/play', async (req, res) => {
+    try {
+        const { userId, gameName, stake } = req.body;
+        if (!userId || !gameName || !stake) {
+            return res.status(400).json({ error: "All fields are required" });
+        }
+
+        const userCheck = await pool.query('SELECT balance FROM users WHERE id = $1', [userId]);
+        if (userCheck.rows.length === 0) return res.status(404).json({ error: "User not found" });
+
+        const balance = parseFloat(userCheck.rows[0].balance);
+        if (balance < stake) return res.status(400).json({ error: "Insufficient balance" });
+
+        // Logic ya Casino: 50% ya kushinda au kupoteza (Random multiplier)
+        const isWin = Math.random() > 0.5;
+        const multiplier = isWin ? +(Math.random() * 2 + 1).toFixed(2) : 0; // Odds kati ya 1.0x na 3.0x au 0
+        const payout = isWin ? stake * multiplier : 0;
+        const result = isWin ? 'Win' : 'Loss';
+        const netChange = payout - stake;
+
+        await pool.query('BEGIN');
+        // Kata stake kisha ongeza payout kama ameshinda
+        await pool.query('UPDATE users SET balance = balance + $1 WHERE id = $2', [netChange, userId]);
+        
+        const casinoLog = await pool.query(
+            'INSERT INTO casino_bets (user_id, game_name, bet_amount, payout, result) VALUES ($1, $2, $3, $4, $5) RETURNING *',
+            [userId, gameName, stake, payout, result]
+        );
+        await pool.query('COMMIT');
+
+        res.json({
+            message: isWin ? `Congratulations! You won KES ${payout}` : "Oops! You lost this round.",
+            game: casinoLog.rows[0],
+            multiplier: multiplier
+        });
+
+    } catch (err) {
+        await pool.query('ROLLBACK');
+        console.error(err.message);
+        res.status(500).json({ error: "Casino server error" });
+    }
+});
