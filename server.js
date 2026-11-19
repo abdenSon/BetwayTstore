@@ -244,3 +244,131 @@ app.post('/api/casino/play', async (req, res) => {
         res.status(500).json({ error: "Casino server error" });
     }
 });
+
+// Helper ya kuchagua Base URL ya Daraja (Sandbox vs Production)
+const getMpesaBaseUrl = () => {
+    return process.env.MPESA_ENV === 'production'
+        ? 'https://api.safaricom.co.ke'
+        : 'https://sandbox.safaricom.co.ke';
+};
+
+// Helper ya kupata M-Pesa Token (Reusable)
+const fetchMpesaToken = async () => {
+    const consumerKey = process.env.MPESA_CONSUMER_KEY;
+    const consumerSecret = process.env.MPESA_CONSUMER_SECRET;
+    const auth = Buffer.from(`${consumerKey}:${consumerSecret}`).toString('base64');
+    const baseUrl = getMpesaBaseUrl();
+
+    const response = await axios.get(
+        `${baseUrl}/oauth/v1/generate?grant_type=client_credentials`,
+        { headers: { Authorization: `Basic ${auth}` } }
+    );
+    return response.data.access_token;
+};
+
+// 6. M-PESA STK CALLBACK ENDPOINT (Inapokea majibu ya malipo kutoka Safaricom)
+app.post('/api/mpesa/callback', async (req, res) => {
+    try {
+        const callbackData = req.body?.Body?.stkCallback;
+        if (!callbackData) {
+            return res.status(400).json({ ResultCode: 1, ResultDesc: "Invalid callback payload" });
+        }
+
+        const resultCode = callbackData.ResultCode;
+
+        // ResultCode === 0 inamaanisha malipo yamefanikiwa
+        if (resultCode === 0) {
+            const metadata = callbackData.CallbackMetadata?.Item || [];
+            const amountObj = metadata.find(item => item.Name === 'Amount');
+            const phoneObj = metadata.find(item => item.Name === 'PhoneNumber');
+
+            const amount = amountObj ? parseFloat(amountObj.Value) : 0;
+            const rawPhone = phoneObj ? String(phoneObj.Value) : '';
+            const localPhone = rawPhone.startsWith('254') ? '0' + rawPhone.slice(3) : rawPhone;
+
+            if (amount > 0 && (rawPhone || localPhone)) {
+                await pool.query(
+                    'UPDATE users SET balance = balance + $1 WHERE phone = $2 OR phone = $3',
+                    [amount, localPhone, rawPhone]
+                );
+            }
+        }
+
+        // Safaricom inahitaji majibu ya haraka ya 200 OK
+        res.status(200).json({ ResultCode: 0, ResultDesc: "Callback received successfully" });
+    } catch (err) {
+        console.error('M-Pesa Callback Error:', err.message);
+        res.status(500).json({ ResultCode: 1, ResultDesc: "Callback processing error" });
+    }
+});
+
+// 7. WITHDRAWAL ENDPOINT (M-Pesa B2C)
+app.post('/api/withdraw', async (req, res) => {
+    try {
+        const { userId, phone, amount } = req.body;
+        const withdrawAmount = parseFloat(amount);
+
+        if (!userId || !phone || !withdrawAmount || withdrawAmount <= 0) {
+            return res.status(400).json({ error: "Valid userId, phone, and amount are required" });
+        }
+
+        // Angalia salio la mtumiaji kwanza
+        const userRes = await pool.query('SELECT balance FROM users WHERE id = $1', [userId]);
+        if (userRes.rows.length === 0) {
+            return res.status(404).json({ error: "User not found" });
+        }
+
+        const currentBalance = parseFloat(userRes.rows[0].balance);
+        if (currentBalance < withdrawAmount) {
+            return res.status(400).json({ error: "Insufficient balance for withdrawal" });
+        }
+
+        // Kata salio kwa transaction salama kabla ya kutuma ombi B2C
+        await pool.query('BEGIN');
+        await pool.query('UPDATE users SET balance = balance - $1 WHERE id = $2', [withdrawAmount, userId]);
+        await pool.query('COMMIT');
+
+        const formattedPhone = phone.startsWith('0') ? '254' + phone.slice(1) : phone;
+        const token = await fetchMpesaToken();
+        const baseUrl = getMpesaBaseUrl();
+
+        const b2cResponse = await axios.post(
+            `${baseUrl}/mpesa/b2c/v3/paymentrequest`,
+            {
+                OriginatorConversationID: `WD-${userId}-${Date.now()}`,
+                InitiatorName: process.env.MPESA_INITIATOR_NAME,
+                SecurityCredential: process.env.MPESA_SECURITY_CREDENTIAL,
+                CommandID: "BusinessPayment",
+                Amount: withdrawAmount,
+                PartyA: process.env.MPESA_SHORTCODE,
+                PartyB: formattedPhone,
+                Remarks: "Betting Wallet Withdrawal",
+                QueueTimeOutURL: process.env.MPESA_B2C_TIMEOUT_URL,
+                ResultURL: process.env.MPESA_B2C_RESULT_URL,
+                Occasion: "Withdrawal"
+            },
+            {
+                headers: { Authorization: `Bearer ${token}` }
+            }
+        );
+
+        res.status(200).json({
+            message: "Withdrawal request submitted successfully.",
+            data: b2cResponse.data
+        });
+
+    } catch (err) {
+        try { await pool.query('ROLLBACK'); } catch (_) {}
+        console.error('Withdrawal B2C Error:', err.response?.data || err.message);
+        res.status(500).json({ error: "Withdrawal request failed" });
+    }
+});
+
+// B2C Result & Timeout endpoints ili Safaricom isipate 404
+app.post('/api/mpesa/b2c/result', (req, res) => {
+    res.status(200).json({ ResultCode: 0, ResultDesc: "B2C result received" });
+});
+
+app.post('/api/mpesa/b2c/timeout', (req, res) => {
+    res.status(200).json({ ResultCode: 0, ResultDesc: "B2C timeout received" });
+});
