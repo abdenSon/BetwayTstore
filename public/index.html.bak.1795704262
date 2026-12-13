@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEXBET — Sports, Casino & Aviator RNG (USD / USDT)</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #111621;
+      --surface-2: #171f2e;
+      --yellow: #facc15;
+      --green: #16a34a;
+      --green-hi: #22c55e;
+      --red: #e11d48;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --line: #232e42;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 76px; }
+
+    /* YELLOW TOP BAR LIKE 190168_2.jpg */
+    .yellow-bar {
+      position: sticky; top: 0; z-index: 45;
+      background: var(--yellow); color: #090d14;
+      padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .yb-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .yb-brand { font-weight: 900; font-size: 15px; letter-spacing: 0.3px; color: #090d14; }
+    .yb-min {
+      background: #090d14; color: var(--yellow); font-size: 10px; font-weight: 900;
+      padding: 2px 6px; border-radius: 5px;
+    }
+    .yb-right { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .yb-bal {
+      background: #090d14; color: var(--yellow); font-size: 12px; font-weight: 900;
+      padding: 5px 9px; border-radius: 7px;
+    }
+    .yb-dep {
+      background: var(--green); color: #ffffff; border: none; font-size: 11px; font-weight: 900;
+      padding: 6px 10px; border-radius: 7px; cursor: pointer;
+    }
+    .yb-auth {
+      background: #0f172a; color: #f8fafc; border: 1px solid #334155; font-size: 11px; font-weight: 800;
+      padding: 5px 8px; border-radius: 7px; cursor: pointer;
+    }
+
+    /* SECONDARY PILL NAV LIKE 190168_2.jpg */
+    .subnav {
+      display: flex; align-items: center; gap: 6px; overflow-x: auto;
+      padding: 8px 10px; background: #090d14; border-bottom: 1px solid var(--line);
+      scrollbar-width: none;
+    }
+    .subnav::-webkit-scrollbar { display: none; }
+    .subpill {
+      background: #141b28; color: #cbd5e1; border: 1px solid #243046;
+      padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
+    }
+    .subpill.active { background: var(--yellow); color: #090d14; border-color: var(--yellow); }
+
+    .toast {
+      position: fixed; top: 52px; left: 10px; right: 10px; z-index: 140;
+      background: #111827; color: #fef08a; border: 1px solid var(--yellow);
+      padding: 9px 12px; border-radius: 9px; font-size: 12px; font-weight: 800; display: none;
+    }
+
+    .wrap { max-width: 940px; margin: 0 auto; padding: 10px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 8px; }
+    .sec-title { font-size: 14px; font-weight: 900; color: #f8fafc; }
+    .tag-pill {
+      background: #131a26; color: #e2e8f0; border: 1px solid #263349;
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+    }
+    .tag-pill.live-set { background: #172030; color: var(--yellow); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .gcard {
+      border-radius: 10px; border: 1px solid var(--line); padding: 9px; min-height: 114px;
+      display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+    }
+    .gcard.c-aviator { background: linear-gradient(155deg, #7f1d1d 0%, #171218 75%); border-color: #ef4444; }
+    .gcard.c-wheel   { background: linear-gradient(155deg, #14532d 0%, #0d1512 75%); border-color: #22c55e; }
+    .gcard.c-crash   { background: linear-gradient(155deg, #7f1d1d 0%, #1c1114 75%); border-color: #f43f5e; }
+    .gcard.c-slots   { background: linear-gradient(155deg, #78350f 0%, #18130e 75%); border-color: #f59e0b; }
+    .gcard.c-limbo   { background: linear-gradient(155deg, #831843 0%, #190e16 75%); border-color: #ec4899; }
+    .gcard.c-dice    { background: linear-gradient(155deg, #4c1d95 0%, #120e1e 75%); border-color: #8b5cf6; }
+
+    .gcard-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: #cbd5e1; }
+    .gcard-mult { font-size: 18px; font-weight: 900; color: var(--yellow); }
+    .gcard-name { font-size: 12px; font-weight: 900; color: #ffffff; }
+    .gcard-sub { font-size: 10px; color: #cbd5e1; margin-top: 2px; }
+
+    /* VIRTUAL MATCHES LIKE 190168_2.jpg */
+    .vm-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px; margin-bottom: 8px;
+    }
+    .vm-title { font-size: 12px; font-weight: 900; color: #f8fafc; margin-bottom: 8px; }
+    .vm-odds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .vm-btn {
+      background: #161e2d; border: 1px solid #26334a; color: #f8fafc;
+      border-radius: 7px; padding: 8px 6px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .vm-btn.picked { background: var(--yellow); color: #090d14; border-color: var(--yellow); }
+
+    .box-panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: 12px; margin-bottom: 10px;
+    }
+
+    /* FULLSCREEN AVIATOR RNG VIEW */
+    .av-screen {
+      position: fixed; inset: 0; z-index: 90; background: #07090e;
+      display: none; flex-direction: column; overflow-y: auto; padding-bottom: 58px;
+    }
+    .av-screen.open { display: flex; }
+    .av-top {
+      background: #05070b; border-bottom: 1px solid #1b2230;
+      padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      position: sticky; top: 0; z-index: 15;
+    }
+    .av-logo-mark { font-weight: 900; font-size: 14px; color: #ff2e55; letter-spacing: 0.4px; }
+    .av-top-bal { font-size: 12px; font-weight: 800; color: #4ade80; }
+    .av-hist-bar {
+      display: flex; align-items: center; gap: 5px; padding: 5px 8px;
+      background: #090c12; border-bottom: 1px solid #18202e;
+    }
+    .av-hist-scroll { display: flex; gap: 5px; overflow-x: auto; flex: 1; scrollbar-width: none; }
+    .av-hist-scroll::-webkit-scrollbar { display: none; }
+    .av-hchip { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .av-hchip.c-blue { background: rgba(37,99,235,0.2); color: #60a5fa; }
+    .av-hchip.c-purp { background: rgba(168,85,247,0.22); color: #d8b4fe; }
+    .av-hchip.c-red  { background: rgba(244,63,94,0.24); color: #fb7185; }
+    .av-hmore {
+      background: #141b26; color: #cbd5e1; border: 1px solid #263246;
+      border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 800; cursor: pointer;
+    }
+    .av-canvas-wrap {
+      position: relative; width: 100%; height: 270px; background: #050609;
+      border-bottom: 1px solid #192130; overflow: hidden; flex-shrink: 0;
+    }
+    #avMainCanvas { width: 100%; height: 100%; display: block; }
+    .av-center-hud {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; pointer-events: none; text-align: center;
+    }
+    .av-big-mult { font-size: 52px; font-weight: 900; color: #ffffff; text-shadow: 0 3px 18px rgba(0,0,0,0.95); }
+    .av-big-mult.crash-low { color: #60a5fa; }
+    .av-big-mult.crash-hi  { color: #ff2e55; }
+    .av-phase-tag {
+      margin-top: 4px; font-size: 11px; font-weight: 800; padding: 2px 10px;
+      border-radius: 999px; background: rgba(15,23,42,0.85); color: #fde68a;
+    }
+    .av-room-badge {
+      position: absolute; right: 8px; bottom: 8px;
+      background: rgba(9,13,20,0.88); border: 1px solid rgba(148,163,184,0.3);
+      border-radius: 999px; padding: 3px 9px; display: flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 800; color: #e2e8f0; pointer-events: none;
+    }
+    .av-dots { display: inline-flex; }
+    .av-dots span {
+      width: 15px; height: 15px; border-radius: 50%; font-size: 9px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center; color: #fff;
+      border: 1px solid #06080c; margin-left: -4px;
+    }
+    .av-dots span:first-child { margin-left: 0; background: #2563eb; }
+    .av-dots span:nth-child(2) { background: #16a34a; }
+    .av-dots span:nth-child(3) { background: #e11d48; }
+
+    .av-bet-box {
+      background: #10151f; border: 1px solid #1e283a; border-radius: 12px;
+      margin: 7px 8px 0; padding: 8px;
+    }
+    .av-box-head { display: flex; justify-content: center; margin-bottom: 6px; }
+    .av-pill-switch {
+      display: inline-flex; background: #070a0f; border: 1px solid #222d40;
+      border-radius: 999px; padding: 2px;
+    }
+    .av-pill-switch button {
+      border: none; background: transparent; color: #94a3b8; padding: 3px 16px;
+      border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .av-pill-switch button.on { background: #1e293b; color: #f8fafc; }
+    .av-auto-row {
+      display: none; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      background: #0a0e15; border: 1px dashed #29364d; border-radius: 8px;
+      padding: 5px 8px; margin-bottom: 6px; font-size: 11px;
+    }
+    .av-auto-row.show { display: flex; }
+    .av-auto-row label { display: inline-flex; align-items: center; gap: 4px; color: #e2e8f0; cursor: pointer; margin: 0; }
+    .av-auto-row input[type="number"] {
+      width: 66px; background: #111827; color: #facc15; border: 1px solid #2b3850;
+      border-radius: 5px; padding: 2px 5px; font-size: 11px; font-weight: 800;
+    }
+    .av-controls-row { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 8px; align-items: center; }
+    .av-amt-col { display: flex; flex-direction: column; gap: 5px; }
+    .av-step-box {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #070a0f; border: 1px solid #222d40; border-radius: 999px; padding: 3px 6px;
+    }
+    .av-step-btn {
+      width: 24px; height: 24px; border-radius: 50%; border: 1px solid #2d3b54;
+      background: #151d2b; color: #e2e8f0; font-weight: 900; font-size: 13px; cursor: pointer;
+    }
+    .av-amt-input {
+      width: 100%; background: transparent; border: none; color: #ffffff;
+      text-align: center; font-weight: 900; font-size: 14px; outline: none;
+    }
+    .av-presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+    .av-preset-btn {
+      background: #141b27; border: 1px solid #232f44; color: #cbd5e1;
+      border-radius: 999px; padding: 3px 6px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .av-main-bet-btn {
+      width: 100%; height: 74px; border-radius: 16px; border: 1px solid #4ade80;
+      background: linear-gradient(180deg, #22c55e, #15803d); color: #ffffff;
+      font-weight: 900; font-size: 14px; line-height: 1.3; cursor: pointer;
+    }
+    .av-main-bet-btn.queued { background: linear-gradient(180deg, #f59e0b, #b45309); border-color: #fde047; }
+    .av-main-bet-btn.cashout { background: linear-gradient(180deg, #f97316, #c2410c); border-color: #fed7aa; }
+
+    .av-lb-card { background: #0d121b; border: 1px solid #1d2636; border-radius: 12px; margin: 8px 8px 0; padding: 8px; }
+    .av-lb-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      background: #070a0f; padding: 3px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .av-lb-tabs button {
+      border: none; background: transparent; color: #94a3b8; padding: 4px 6px;
+      border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .av-lb-tabs button.active { background: #1e293b; color: #ffffff; }
+    .av-lb-stats { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 6px; }
+    .av-lb-count { font-size: 11px; font-weight: 800; color: #cbd5e1; margin-bottom: 4px; }
+    .av-bar-bg { height: 4px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .av-bar-fill { height: 100%; width: 0%; background: #22c55e; transition: width 0.2s ease; }
+    .av-lb-win-amt { font-size: 14px; font-weight: 900; color: #ffffff; text-align: right; }
+    .av-lb-win-lbl { font-size: 10px; color: #94a3b8; text-align: right; }
+    .av-tbl-head {
+      display: grid; grid-template-columns: 1.3fr 1fr 0.75fr 1fr; gap: 6px;
+      font-size: 10px; color: #64748b; font-weight: 800; padding: 4px 4px;
+    }
+    .av-tbl-body { max-height: 210px; overflow-y: auto; }
+    .av-trow {
+      display: grid; grid-template-columns: 1.3fr 1fr 0.75fr 1fr; gap: 6px;
+      align-items: center; font-size: 11px; font-weight: 700; padding: 5px 6px;
+      border-radius: 7px; margin-bottom: 2px; background: #111824;
+    }
+    .av-trow.won-row { background: rgba(22, 163, 74, 0.24); }
+    .av-p-chip { display: flex; align-items: center; gap: 5px; color: #e2e8f0; }
+    .av-p-av {
+      width: 17px; height: 17px; border-radius: 50%; font-size: 9px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0;
+    }
+    .av-x-win { color: #4ade80; text-align: center; font-weight: 900; }
+    .av-x-fly { color: #facc15; text-align: center; }
+    .av-x-out { color: #94a3b8; text-align: center; }
+    .av-w-win { color: #4ade80; text-align: right; font-weight: 900; }
+    .av-w-dim { color: #94a3b8; text-align: right; }
+
+    .av-footer-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 95;
+      background: #070a0f; border-top: 1px solid #1c2434;
+      padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .av-close-x {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #2b3850;
+      background: #141c2b; color: #f8fafc; font-weight: 900; font-size: 14px; cursor: pointer;
+    }
+    .av-dep-btn {
+      background: #22c55e; color: #052e16; border: none; border-radius: 8px;
+      padding: 8px 16px; font-weight: 900; font-size: 12px; cursor: pointer;
+    }
+
+    /* BOTTOM NAV LIKE 190168_2.jpg */
+    .bnav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
+      background: #090d14; border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 2px;
+    }
+    .bnav button { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 800; padding: 3px; cursor: pointer; }
+    .bnav button.active { color: var(--yellow); }
+
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 130; background: rgba(0,0,0,0.85);
+      display: none; align-items: center; justify-content: center; padding: 12px; overflow-y: auto;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 420px; background: var(--surface);
+      border: 1px solid var(--yellow); border-radius: 12px; padding: 14px;
+    }
+    label { display: block; font-size: 11px; color: var(--muted); margin: 8px 0 4px; font-weight: 800; }
+    input, select {
+      width: 100%; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line);
+      background: #0a0e14; color: var(--text); font-size: 13px;
+    }
+    .btn-g { background: var(--green); color: #fff; border: none; padding: 8px 11px; border-radius: 7px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .btn-y { background: var(--yellow); color: #090d14; border: none; padding: 8px 11px; border-radius: 7px; font-weight: 900; font-size: 12px; cursor: pointer; }
+    .btn-d { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); padding: 7px 10px; border-radius: 7px; font-weight: 700; font-size: 11px; cursor: pointer; }
+
+    .reg-phone-wrap { display: grid; grid-template-columns: 118px 1fr; gap: 6px; align-items: center; }
+    .reg-flag-box {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: #0a0e14; border: 1px solid var(--line); border-radius: 7px;
+      padding: 8px; font-size: 13px; font-weight: 900; color: var(--yellow);
+    }
+    .reg-flag-emoji { font-size: 18px; line-height: 1; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header class="yellow-bar">
+    <div class="yb-left">
+      <span class="yb-brand">APEXBET</span>
+      <span class="yb-min">MIN $1</span>
+    </div>
+    <div class="yb-right">
+      <div class="yb-bal" id="homeBal">$0.00</div>
+      <button class="yb-dep" onclick="guardCall(openDepositModal)">Deposit</button>
+      <button class="yb-auth" id="topLoginBtn" onclick="openAuthModal('login')">Login</button>
+      <button class="yb-auth" id="topRegBtn" onclick="openAuthModal('register')">Register</button>
+      <button class="yb-auth hidden" id="topLogoutBtn" onclick="logoutUser()">Logout</button>
+    </div>
+  </header>
+
+  <div class="toast" id="toastEl"></div>
+
+  <div class="subnav">
+    <button class="subpill active" id="pill-home" onclick="switchSection('home')">Home</button>
+    <button class="subpill" id="pill-casino" onclick="guardCall(function(){ switchSection('casino'); })">Casino</button>
+    <button class="subpill" id="pill-virtuals" onclick="guardCall(function(){ switchSection('virtuals'); })">Virtuals (2m)</button>
+    <button class="subpill" id="pill-deposit" onclick="guardCall(openDepositModal)">Deposit</button>
+    <button class="subpill" id="pill-profile" onclick="guardCall(function(){ switchSection('profile'); })">Profile</button>
+  </div>
+
+  <main class="wrap">
+    <!-- HOME SECTION (190168_2.jpg LAYOUT WITH SEPARATE ACTIONS PER CARD) -->
+    <section id="sec-home">
+      
+          <div style="display:flex; gap:6px;">
+            <button class="btn-y" onclick="openAuthModal('login')">Login</button>
+            <button class="btn-g" onclick="openAuthModal('register')">Register</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-title">Crash & Spin</span>
+        <span class="tag-pill">Min $1.00</span>
+      </div>
+      <div class="grid-3">
+        <!-- 1. AVIATOR ONLY -->
+        <div class="gcard c-aviator" onclick="guardCall(openAviatorScreen)">
+          <div class="gcard-top"><span>CRASH</span><span>MIN $1</span></div>
+          <div class="gcard-mult">777x</div>
+          <div>
+            <div class="gcard-name">AVIATOR</div>
+            <div class="gcard-sub">Tap to play</div>
+          </div>
+        </div>
+
+        <!-- 2. LUCKY WHEEL ONLY -->
+        <div class="gcard c-wheel" onclick="guardCall(function(){ openMiniGame('LUCKY_WHEEL', 'Lucky Wheel', 50); })">
+          <div class="gcard-top"><span>SPIN</span><span>MIN $1</span></div>
+          <div class="gcard-mult">50x</div>
+          <div>
+            <div class="gcard-name">LUCKY WHEEL</div>
+            <div class="gcard-sub">Tap to play</div>
+          </div>
+        </div>
+
+        <!-- 3. CASH OR CRASH ONLY -->
+        <div class="gcard c-crash" onclick="guardCall(function(){ openMiniGame('CASH_OR_CRASH', 'Cash or Crash', 500); })">
+          <div class="gcard-top"><span>CRASH</span><span>MIN $1</span></div>
+          <div class="gcard-mult">500x</div>
+          <div>
+            <div class="gcard-name">CASH OR CRASH</div>
+            <div class="gcard-sub">Tap to play</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-title">Slots & Instant</span>
+        <span class="tag-pill live-set">Live Settlement</span>
+      </div>
+      <div class="grid-3">
+        <!-- 4. 777 SUPER ONLY -->
+        <div class="gcard c-slots" onclick="guardCall(function(){ openMiniGame('SLOTS_777', '777 Super Slots', 1000); })">
+          <div class="gcard-top"><span>SLOTS</span><span>MIN $1</span></div>
+          <div class="gcard-mult">1000x</div>
+          <div>
+            <div class="gcard-name">777 SUPER</div>
+            <div class="gcard-sub">Tap to play</div>
+          </div>
+        </div>
+
+        <!-- 5. LIMBO ONLY -->
+        <div class="gcard c-limbo" onclick="guardCall(function(){ openMiniGame('LIMBO', 'Limbo Multiplier', 900); })">
+          <div class="gcard-top"><span>INSTANT</span><span>MIN $1</span></div>
+          <div class="gcard-mult">900x</div>
+          <div>
+            <div class="gcard-name">LIMBO</div>
+            <div class="gcard-sub">Tap to play</div>
+          </div>
+        </div>
+
+        <!-- 6. DICE RUSH ONLY -->
+        <div class="gcard c-dice" onclick="guardCall(function(){ openMiniGame('DICE_RUSH', 'Dice Rush', 12); })">
+          <div class="gcard-top"><span>DICE</span><span>MIN $1</span></div>
+          <div class="gcard-mult">12x</div>
+          <div>
+            <div class="gcard-name">DICE RUSH</div>
+            <div class="gcard-sub">Tap to play</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-title">2-Minute Virtual Matches</span>
+        <button class="btn-d" onclick="guardCall(openSlipModal)">Open Slip</button>
+      </div>
+      <div id="homeVirtualsBox"></div>
+    </section>
+
+    <!-- CASINO TAB -->
+    <section id="sec-casino" class="hidden">
+      <div class="sec-head">
+        <span class="sec-title">Casino & Instant Games (USD / USDT)</span>
+        <button class="btn-d" onclick="switchSection('home')">← Home</button>
+      </div>
+      <div class="grid-3">
+        <div class="gcard c-aviator" onclick="openAviatorScreen()">
+          <div class="gcard-top"><span>CRASH</span><span>MIN $1</span></div>
+          <div class="gcard-mult">777x</div>
+          <div><div class="gcard-name">AVIATOR</div><div class="gcard-sub">RNG flight</div></div>
+        </div>
+        <div class="gcard c-wheel" onclick="openMiniGame('LUCKY_WHEEL', 'Lucky Wheel', 50)">
+          <div class="gcard-top"><span>SPIN</span><span>MIN $1</span></div>
+          <div class="gcard-mult">50x</div>
+          <div><div class="gcard-name">LUCKY WHEEL</div><div class="gcard-sub">Wheel spin</div></div>
+        </div>
+        <div class="gcard c-crash" onclick="openMiniGame('CASH_OR_CRASH', 'Cash or Crash', 500)">
+          <div class="gcard-top"><span>CRASH</span><span>MIN $1</span></div>
+          <div class="gcard-mult">500x</div>
+          <div><div class="gcard-name">CASH OR CRASH</div><div class="gcard-sub">Climb & cash</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIRTUALS TAB -->
+    <section id="sec-virtuals" class="hidden">
+      <div class="sec-head">
+        <span class="sec-title">2-Minute Virtual Matches</span>
+        <button class="btn-y" onclick="openSlipModal()">Open Slip</button>
+      </div>
+      <div id="tabVirtualsBox"></div>
+    </section>
+
+    <!-- PROFILE TAB -->
+    <section id="sec-profile" class="hidden">
+      <div class="sec-head">
+        <span class="sec-title">My Profile & Bets</span>
+        <button class="btn-d" onclick="switchSection('home')">← Home</button>
+      </div>
+      <div class="box-panel">
+        <div style="font-size:13px;"><strong>User:</strong> <span id="profUser">-</span></div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;"><strong>Phone:</strong> <span id="profPhone">-</span></div>
+        <div style="font-size:13px; color:#86efac; margin-top:4px;"><strong>Balance:</strong> <span id="profBal">$0.00 USD</span></div>
+      </div>
+      <div class="box-panel">
+        <div style="font-size:13px; font-weight:900; color:var(--yellow); margin-bottom:6px;">Recent Bets</div>
+        <div id="profBetsBox"><span style="font-size:12px; color:var(--muted);">No bets yet.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AVIATOR RNG FULLSCREEN VIEW -->
+  <div class="av-screen" id="avScreen">
+    <div class="av-top">
+      <div class="av-logo-mark">✈ AVIATOR RNG</div>
+      <div class="av-top-bal" id="avTopBal">$0.00 USD</div>
+    </div>
+    <div class="av-hist-bar">
+      <div class="av-hist-scroll" id="avHistRow"></div>
+      <button type="button" class="av-hmore" onclick="toggleHistAll()">•••</button>
+    </div>
+    <div id="avHistAllBox" style="display:none; flex-wrap:wrap; gap:4px; padding:6px 8px; background:#090c12; border-bottom:1px solid #18202e;"></div>
+
+    <div class="av-canvas-wrap">
+      <canvas id="avMainCanvas"></canvas>
+      <div class="av-center-hud">
+        <div class="av-big-mult" id="avMultDisp">1.00x</div>
+        <div class="av-phase-tag" id="avPhaseDisp">RNG Round Starting...</div>
+      </div>
+      <div class="av-room-badge">
+        <span class="av-dots"><span>A</span><span>B</span><span>C</span></span>
+        <span id="avRoomCnt">2,667</span>
+      </div>
+    </div>
+
+    <div class="av-bet-box">
+      <div class="av-box-head">
+        <div class="av-pill-switch">
+          <button type="button" class="on" id="p1-m-bet" onclick="setMode(1,'bet')">Bet</button>
+          <button type="button" id="p1-m-auto" onclick="setMode(1,'auto')">Auto</button>
+        </div>
+      </div>
+      <div class="av-auto-row" id="p1-auto-panel">
+        <label><input type="checkbox" id="p1-aplay" onchange="onAutoPlayChange(1)" /> Auto Bet</label>
+        <label><input type="checkbox" id="p1-acash" /> Auto Cash</label>
+        <input type="number" id="p1-amult" value="2.00" min="1.05" step="0.05" />
+      </div>
+      <div class="av-controls-row">
+        <div class="av-amt-col">
+          <div class="av-step-box">
+            <button type="button" class="av-step-btn" onclick="stepStake(1,-1)">-</button>
+            <input type="number" class="av-amt-input" id="p1-stake" value="1.00" min="1" step="1" oninput="syncBtnLabel(1)" />
+            <button type="button" class="av-step-btn" onclick="stepStake(1,1)">+</button>
+          </div>
+          <div class="av-presets">
+            <button type="button" class="av-preset-btn" onclick="setStake(1,1)">$1</button>
+            <button type="button" class="av-preset-btn" onclick="setStake(1,5)">$5</button>
+            <button type="button" class="av-preset-btn" onclick="setStake(1,10)">$10</button>
+            <button type="button" class="av-preset-btn" onclick="setStake(1,50)">$50</button>
+          </div>
+        </div>
+        <button type="button" class="av-main-bet-btn" id="p1-btn" onclick="onPanelClick(1)">
+          Bet<br/><span id="p1-btn-sub">1.00 USD</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="av-bet-box">
+      <div class="av-box-head">
+        <div class="av-pill-switch">
+          <button type="button" class="on" id="p2-m-bet" onclick="setMode(2,'bet')">Bet</button>
+          <button type="button" id="p2-m-auto" onclick="setMode(2,'auto')">Auto</button>
+        </div>
+      </div>
+      <div class="av-auto-row" id="p2-auto-panel">
+        <label><input type="checkbox" id="p2-aplay" onchange="onAutoPlayChange(2)" /> Auto Bet</label>
+        <label><input type="checkbox" id="p2-acash" /> Auto Cash</label>
+        <input type="number" id="p2-amult" value="1.50" min="1.05" step="0.05" />
+      </div>
+      <div class="av-controls-row">
+        <div class="av-amt-col">
+          <div class="av-step-box">
+            <button type="button" class="av-step-btn" onclick="stepStake(2,-1)">-</button>
+            <input type="number" class="av-amt-input" id="p2-stake" value="1.00" min="1" step="1" oninput="syncBtnLabel(2)" />
+            <button type="button" class="av-step-btn" onclick="stepStake(2,1)">+</button>
+          </div>
+          <div class="av-presets">
+            <button type="button" class="av-preset-btn" onclick="setStake(2,1)">$1</button>
+            <button type="button" class="av-preset-btn" onclick="setStake(2,5)">$5</button>
+            <button type="button" class="av-preset-btn" onclick="setStake(2,10)">$10</button>
+            <button type="button" class="av-preset-btn" onclick="setStake(2,50)">$50</button>
+          </div>
+        </div>
+        <button type="button" class="av-main-bet-btn" id="p2-btn" onclick="onPanelClick(2)">
+          Bet<br/><span id="p2-btn-sub">1.00 USD</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="av-lb-card">
+      <div class="av-lb-tabs">
+        <button type="button" class="active" id="tab-all" onclick="switchLbTab('all')">All Bets</button>
+        <button type="button" id="tab-prev" onclick="switchLbTab('prev')">Previous</button>
+        <button type="button" id="tab-top" onclick="switchLbTab('top')">Top</button>
+      </div>
+      <div class="av-lb-stats">
+        <div style="flex:1;">
+          <div class="av-lb-count" id="lbRatio">0/0 Bets</div>
+          <div class="av-bar-bg"><div class="av-bar-fill" id="lbBar"></div></div>
+        </div>
+        <div>
+          <div class="av-lb-win-amt" id="lbTotalWin">$0.00</div>
+          <div class="av-lb-win-lbl">Total win USD</div>
+        </div>
+      </div>
+      <div class="av-tbl-head">
+        <div>Player</div>
+        <div>Bet USD</div>
+        <div style="text-align:center;">X</div>
+        <div style="text-align:right;">Win USD</div>
+      </div>
+      <div class="av-tbl-body" id="lbRows"></div>
+    </div>
+
+    <div class="av-footer-bar">
+      <button type="button" class="av-close-x" onclick="closeAviatorScreen()">✕</button>
+      <button type="button" class="av-dep-btn" onclick="openDepositModal()">DEPOSIT USDT</button>
+    </div>
+  </div>
+
+  <!-- MINI GAME MODAL (FOR NON-AVIATOR CARDS) -->
+  <div class="modal-bg" id="miniGameModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:var(--yellow); font-size:14px;" id="miniGameTitle">Game</strong>
+        <button class="btn-d" onclick="closeModal('miniGameModal')">✕</button>
+      </div>
+      <div style="text-align:center; font-size:32px; font-weight:900; color:var(--yellow); padding:14px 0;" id="miniGameResult">0.00x</div>
+      <label>Stake (USD — Min $1.00)</label>
+      <input type="number" id="miniGameStake" value="1" min="1" step="0.5" />
+      <label>Target Multiplier (x)</label>
+      <input type="number" id="miniGameTarget" value="2.00" min="1.10" step="0.10" />
+      <button class="btn-g" style="width:100%; margin-top:12px;" onclick="playMiniGame()">Play Round</button>
+    </div>
+  </div>
+
+  <!-- BET SLIP MODAL -->
+  <div class="modal-bg" id="slipModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:var(--yellow); font-size:14px;">Virtual Match Slip</strong>
+        <button class="btn-d" onclick="closeModal('slipModal')">✕</button>
+      </div>
+      <div id="slipSummaryText" style="font-size:12px; color:#86efac; margin-top:8px;">No selection</div>
+      <label>Stake (USD — Min $1.00)</label>
+      <input type="number" id="slipStake" value="1" min="1" step="0.5" />
+      <button class="btn-y" style="width:100%; margin-top:12px;" onclick="placeVirtualBet()">Place Bet</button>
+    </div>
+  </div>
+
+  <!-- DEPOSIT MODAL -->
+  <div class="modal-bg" id="depModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:var(--yellow); font-size:14px;">Deposit USDT (Min $1.00)</strong>
+        <button class="btn-d" onclick="closeModal('depModal')">✕</button>
+      </div>
+      <label>Network</label>
+      <select id="depNet">
+        <option value="usdttrc20">USDT TRC20</option>
+        <option value="usdtbep20">USDT BEP20</option>
+      </select>
+      <label>Amount (USD)</label>
+      <input type="number" id="depAmt" value="10" min="1" step="0.01" />
+      <label>TXID Hash</label>
+      <input type="text" id="depTxid" placeholder="Paste TXID" />
+      <button class="btn-g" style="width:100%; margin-top:12px;" onclick="submitDeposit()">Submit TXID</button>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL (ALL COUNTRIES + FLAG + CODE + OTP + MIN 8 CHAR PASSWORD) -->
+  <div class="modal-bg" id="authModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:var(--yellow); font-size:14px;" id="authTitle">Login / Register</strong>
+        <button class="btn-d" onclick="closeModal('authModal')">✕</button>
+      </div>
+      <label>Username</label>
+      <input type="text" id="authUser" placeholder="username" />
+      <label>Password (Minimum 8 characters)</label>
+      <input type="password" id="authPass" placeholder="At least 8 characters" />
+
+      <div id="regFieldsBox">
+        <label>Country (All Countries)</label>
+        <select id="regCountry" onchange="onCountryChange()"></select>
+        <label>Phone Number</label>
+        <div class="reg-phone-wrap">
+          <div class="reg-flag-box">
+            <span class="reg-flag-emoji" id="regFlag">🇰🇪</span>
+            <span id="regDial">+254</span>
+          </div>
+          <input type="tel" id="regPhone" placeholder="712345678" oninput="resetOtp()" />
+        </div>
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <button type="button" class="btn-y" style="flex:1;" onclick="sendOtp()">Send OTP</button>
+          <button type="button" class="btn-g" style="flex:1;" onclick="verifyOtp()">Verify OTP</button>
+        </div>
+        <label>OTP Code</label>
+        <input type="text" id="regOtp" placeholder="Enter OTP code" maxlength="8" />
+        <div id="regOtpMsg" style="font-size:11px; color:var(--muted); margin-top:4px;">OTP verification required for registration.</div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button type="button" class="btn-y" style="flex:1;" onclick="submitAuth('login')">Login</button>
+        <button type="button" class="btn-g" style="flex:1;" onclick="submitAuth('register')">Register</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bnav">
+    <button class="active" id="bn-home" onclick="switchSection('home')">Home</button>
+    <button id="bn-casino" onclick="guardCall(function(){ switchSection('casino'); })">Casino</button>
+    <button id="bn-virtuals" onclick="guardCall(function(){ switchSection('virtuals'); })">Virtuals</button>
+    <button id="bn-profile" onclick="guardCall(function(){ switchSection('profile'); })">Profile</button>
+  </nav>
+
+  <script>
+    (function () {
+      var MIN_USD = 1.0;
+      var API = window.location.origin;
+
+      var DIAL_CODES = {
+        KE:"+254", TZ:"+255", UG:"+256", RW:"+250", BI:"+257", ET:"+251", SO:"+252", SS:"+211",
+        CD:"+243", CG:"+242", NG:"+234", GH:"+233", ZA:"+27", EG:"+20", MA:"+212", DZ:"+213",
+        TN:"+216", SN:"+221", CI:"+225", CM:"+237", ZM:"+260", ZW:"+263", MW:"+265", MZ:"+258",
+        BW:"+267", NA:"+264", AO:"+244", GM:"+220", SL:"+232", LR:"+231", ML:"+223", BF:"+226",
+        NE:"+227", TD:"+235", SD:"+249", LY:"+218", MU:"+230", SC:"+248", MG:"+261",
+        US:"+1", CA:"+1", GB:"+44", DE:"+49", FR:"+33", IT:"+39", ES:"+34", PT:"+351",
+        NL:"+31", BE:"+32", CH:"+41", AT:"+43", SE:"+46", NO:"+47", DK:"+45", FI:"+358",
+        PL:"+48", UA:"+380", RU:"+7", TR:"+90", GR:"+30", IE:"+353", RO:"+40", CZ:"+420",
+        HU:"+36", BG:"+359", HR:"+385", RS:"+381", SK:"+421", SI:"+386", LT:"+370", LV:"+371",
+        EE:"+372", IS:"+354", LU:"+352", MT:"+356", CY:"+357", AL:"+355", MK:"+389", ME:"+382",
+        BA:"+387", MD:"+373", BY:"+375", GE:"+995", AM:"+374", AZ:"+994", KZ:"+7", UZ:"+998",
+        AE:"+971", SA:"+966", QA:"+974", KW:"+965", BH:"+973", OM:"+968", JO:"+962", LB:"+961",
+        IQ:"+964", IR:"+98", IL:"+972", YE:"+967", SY:"+963", AF:"+93", PK:"+92", IN:"+91",
+        BD:"+880", LK:"+94", NP:"+977", BT:"+975", MV:"+960", CN:"+86", JP:"+81", KR:"+82",
+        TW:"+886", HK:"+852", MO:"+853", SG:"+65", MY:"+60", TH:"+66", VN:"+84", ID:"+62",
+        PH:"+63", MM:"+95", KH:"+855", LA:"+856", MN:"+976",
+        AU:"+61", NZ:"+64", FJ:"+679", PG:"+675", WS:"+685", TO:"+676", VU:"+678", SB:"+677",
+        BR:"+55", AR:"+54", CL:"+56", CO:"+57", PE:"+51", VE:"+58", UY:"+598", PY:"+595",
+        BO:"+591", EC:"+593", GY:"+592", SR:"+597", MX:"+52", GT:"+502", SV:"+503", HN:"+504",
+        NI:"+505", CR:"+506", PA:"+507", CU:"+53", DO:"+1", JM:"+1", TT:"+1", BB:"+1", BS:"+1"
+      };
+
+      function isoToFlag(cc) {
+        if (!cc || cc.length !== 2) return "🌍";
+        var up = cc.toUpperCase();
+        return String.fromCodePoint(127397 + up.charCodeAt(0)) + String.fromCodePoint(127397 + up.charCodeAt(1));
+      }
+
+      function buildCountries() {
+        var dn = (typeof Intl !== "undefined" && Intl.DisplayNames) ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
+        var codes = Object.keys(DIAL_CODES);
+        if (dn) {
+          for (var i = 65; i <= 90; i++) {
+            for (var j = 65; j <= 90; j++) {
+              var c2 = String.fromCharCode(i) + String.fromCharCode(j);
+              if (DIAL_CODES[c2]) continue;
+              var nm = dn.of(c2);
+              if (nm && nm !== c2 && nm.length > 1 && !/unknown region/i.test(nm)) {
+                DIAL_CODES[c2] = "+1";
+                codes.push(c2);
+              }
+            }
+          }
+        }
+        var arr = codes.map(function (cc) {
+          return { code: cc, name: dn ? (dn.of(cc) || cc) : cc, dial: DIAL_CODES[cc], flag: isoToFlag(cc) };
+        });
+        arr.sort(function (a, b) {
+          if (a.code === "KE") return -1;
+          if (b.code === "KE") return 1;
+          return a.name.localeCompare(b.name);
+        });
+        return arr;
+      }
+
+      var COUNTRIES = buildCountries();
+
+      var sessionUser = JSON.parse(localStorage.getItem("apex_session_user") || "null");
+      var balUsd = sessionUser && typeof sessionUser.balance_usd !== "undefined" ? (parseFloat(sessionUser.balance_usd) || 0) : 0;
+      var verifiedPhone = "";
+      var activeMiniCode = "LUCKY_WHEEL";
+      var pickedVirtual = null;
+
+      var VIRTUALS = [
+        { id: "v1", name: "APEX City vs Metro Utd", o1: 1.85, ox: 3.10, o2: 2.40 },
+        { id: "v2", name: "Nairobi Kings vs Coast FC", o1: 2.10, ox: 2.95, o2: 2.10 },
+        { id: "v3", name: "Rift Stars vs Lake Utd", o1: 1.75, ox: 3.20, o2: 2.55 }
+      ];
+
+      function el(id) { return document.getElementById(id); }
+      function toast(msg) {
+        var t = el("toastEl");
+        if (!t) return;
+        t.textContent = msg;
+        t.style.display = "block";
+        clearTimeout(window.__tt);
+        window.__tt = setTimeout(function () { t.style.display = "none"; }, 3000);
+      }
+
+      function isAuth() { return Boolean(sessionUser && sessionUser.id); }
+      function uid() { return isAuth() ? Number(sessionUser.id) : null; }
+
+      window.guardCall = function (fn) {
+        if (!isAuth()) {
+          toast("Login or Register first");
+          window.openAuthModal("login");
+          return;
+        }
+        fn();
+      };
+
+      function syncUi() {
+        var authed = isAuth();
+        var s = "$" + balUsd.toFixed(2);
+        if (el("homeBal")) el("homeBal").textContent = s;
+        if (el("avTopBal")) el("avTopBal").textContent = s + " USD";
+        if (el("profBal")) el("profBal").textContent = s + " USD";
+        if (el("profUser")) el("profUser").textContent = authed ? sessionUser.username : "-";
+        if (el("profPhone")) el("profPhone").textContent = authed && sessionUser.full_phone ? sessionUser.full_phone : "-";
+        if (el("guestNoticeCard")) el("guestNoticeCard").classList.toggle("hidden", authed);
+        if (el("topLoginBtn")) el("topLoginBtn").classList.toggle("hidden", authed);
+        if (el("topRegBtn")) el("topRegBtn").classList.toggle("hidden", authed);
+        if (el("topLogoutBtn")) el("topLogoutBtn").classList.toggle("hidden", !authed);
+      }
+
+      window.logoutUser = function () {
+        sessionUser = null;
+        balUsd = 0;
+        localStorage.removeItem("apex_session_user");
+        window.closeAviatorScreen();
+        window.switchSection("home");
+        syncUi();
+        toast("Logged out");
+      };
+
+      window.switchSection = function (sec) {
+        if (sec !== "home" && !isAuth()) {
+          toast("Login or Register required");
+          window.openAuthModal("login");
+          return;
+        }
+        ["home", "casino", "virtuals", "profile"].forEach(function (k) {
+          if (el("sec-" + k)) el("sec-" + k).classList.toggle("hidden", k !== sec);
+          if (el("pill-" + k)) el("pill-" + k).classList.toggle("active", k === sec);
+          if (el("bn-" + k)) el("bn-" + k).classList.toggle("active", k === sec);
+        });
+        if (sec === "profile") loadUserBets();
+      };
+
+      function renderVirtuals() {
+        var markup = VIRTUALS.map(function (m) {
+          return '<div class="vm-card">' +
+            '<div class="vm-title">' + m.name + '</div>' +
+            '<div class="vm-odds">' +
+              '<button class="vm-btn" data-k="' + m.id + '-1" onclick="pickVirt(\'' + m.name + '\',\'1\',' + m.o1 + ',\'' + m.id + '-1\')">1 (' + m.o1.toFixed(2) + ')</button>' +
+              '<button class="vm-btn" data-k="' + m.id + '-X" onclick="pickVirt(\'' + m.name + '\',\'X\',' + m.ox + ',\'' + m.id + '-X\')">X (' + m.ox.toFixed(2) + ')</button>' +
+              '<button class="vm-btn" data-k="' + m.id + '-2" onclick="pickVirt(\'' + m.name + '\',\'2\',' + m.o2 + ',\'' + m.id + '-2\')">2 (' + m.o2.toFixed(2) + ')</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+        if (el("homeVirtualsBox")) el("homeVirtualsBox").innerHTML = markup;
+        if (el("tabVirtualsBox")) el("tabVirtualsBox").innerHTML = markup;
+      }
+
+      window.pickVirt = function (matchName, pick, odd, key) {
+        if (!isAuth()) {
+          toast("Login or Register first");
+          window.openAuthModal("login");
+          return;
+        }
+        pickedVirtual = { match: matchName, pick: pick, odd: odd };
+        document.querySelectorAll(".vm-btn").forEach(function (b) {
+          b.classList.toggle("picked", b.getAttribute("data-k") === key);
+        });
+        if (el("slipSummaryText")) el("slipSummaryText").textContent = matchName + " (" + pick + ") @ " + odd.toFixed(2);
+        toast("Selected " + matchName + " (" + pick + ")");
+      };
+
+      window.openSlipModal = function () {
+        if (!pickedVirtual && el("slipSummaryText")) el("slipSummaryText").textContent = "Select 1, X, or 2 on a match first";
+        window.openModal("slipModal");
+      };
+
+      window.placeVirtualBet = function () {
+        if (!isAuth()) return window.openAuthModal("login");
+        if (!pickedVirtual) return toast("Select 1, X, or 2 first");
+        var st = parseFloat(el("slipStake") ? el("slipStake").value : "0");
+        if (!Number.isFinite(st) || st < MIN_USD) return toast("Minimum stake is $1.00 USD");
+
+        fetch(API + "/api/bets/sport-multibet", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: uid(),
+            stakeUsd: st,
+            legs: [{ match: pickedVirtual.match, pick: pickedVirtual.pick, odd: pickedVirtual.odd }]
+          })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (d && d.error) return toast(d.error);
+          if (d && typeof d.balanceUsd !== "undefined") {
+            balUsd = parseFloat(d.balanceUsd) || balUsd;
+            sessionUser.balance_usd = balUsd;
+            localStorage.setItem("apex_session_user", JSON.stringify(sessionUser));
+            syncUi();
+          }
+          toast(d.won ? ("Won $" + Number(d.payoutUsd).toFixed(2) + " USD") : "Bet placed");
+          window.closeModal("slipModal");
+        }).catch(function () { toast("Connection error"); });
+      };
+
+      window.openMiniGame = function (code, title, maxMult) {
+        activeMiniCode = code;
+        if (el("miniGameTitle")) el("miniGameTitle").textContent = title + " (Up to " + maxMult + "x)";
+        if (el("miniGameResult")) el("miniGameResult").textContent = "0.00x";
+        window.openModal("miniGameModal");
+      };
+
+      window.playMiniGame = function () {
+        if (!isAuth()) return window.openAuthModal("login");
+        var st = parseFloat(el("miniGameStake") ? el("miniGameStake").value : "0");
+        var tg = parseFloat(el("miniGameTarget") ? el("miniGameTarget").value : "2");
+        if (!Number.isFinite(st) || st < MIN_USD) return toast("Minimum stake is $1.00 USD");
+
+        fetch(API + "/api/bets/casino", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId: uid(), gameName: activeMiniCode, stakeUsd: st, targetMultiplier: tg })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (d && d.error) return toast(d.error);
+          if (d && typeof d.balanceUsd !== "undefined") {
+            balUsd = parseFloat(d.balanceUsd) || balUsd;
+            sessionUser.balance_usd = balUsd;
+            localStorage.setItem("apex_session_user", JSON.stringify(sessionUser));
+            syncUi();
+          }
+          var out = Number(d.crashPoint || 0);
+          if (el("miniGameResult")) el("miniGameResult").textContent = out.toFixed(2) + "x";
+          toast(d.won ? ("Won $" + Number(d.payoutUsd).toFixed(2) + " USD") : ("Result: " + out.toFixed(2) + "x"));
+        }).catch(function () { toast("Connection error"); });
+      };
+
+      function loadUserBets() {
+        if (!isAuth()) return;
+        fetch(API + "/api/bets/history?userId=" + uid()).then(function (r) { return r.json(); }).then(function (d) {
+          var box = el("profBetsBox");
+          if (!box) return;
+          var list = (d && d.bets) || [];
+          if (!list.length) {
+            box.innerHTML = '<span style="font-size:12px; color:var(--muted);">No bets yet.</span>';
+            return;
+          }
+          box.innerHTML = list.map(function (b) {
+            return '<div style="padding:7px 0; border-bottom:1px solid var(--line); font-size:12px; display:flex; justify-content:space-between;">' +
+              '<span><strong>' + (b.game_or_summary || "Bet") + '</strong> (' + (b.status || "-") + ')</span>' +
+              '<span style="color:#86efac; font-weight:800;">$' + Number(b.payout_usd || 0).toFixed(2) + '</span>' +
+            '</div>';
+          }).join("");
+        }).catch(function () {});
+      }
+
+      window.openModal = function (id) { if (el(id)) el(id).classList.add("open"); };
+      window.closeModal = function (id) { if (el(id)) el(id).classList.remove("open"); };
+      window.openDepositModal = function () { window.openModal("depModal"); };
+
+      window.openAuthModal = function (mode) {
+        var isReg = mode === "register";
+        if (el("authTitle")) el("authTitle").textContent = isReg ? "Register Account" : "Login Account";
+        if (el("regFieldsBox")) el("regFieldsBox").classList.toggle("hidden", !isReg);
+        window.openModal("authModal");
+      };
+
+      function initCountrySelect() {
+        var sel = el("regCountry");
+        if (!sel) return;
+        sel.innerHTML = COUNTRIES.map(function (c) {
+          return '<option value="' + c.code + '">' + c.flag + " " + c.name + " (" + c.dial + ")</option>";
+        }).join("");
+        sel.value = "KE";
+        window.onCountryChange();
+      }
+
+      window.onCountryChange = function () {
+        var cc = el("regCountry") ? el("regCountry").value : "KE";
+        var item = COUNTRIES.find(function (x) { return x.code === cc; }) || { flag: "🇰🇪", dial: "+254" };
+        if (el("regFlag")) el("regFlag").textContent = item.flag;
+        if (el("regDial")) el("regDial").textContent = item.dial;
+        window.resetOtp();
+      };
+
+      function getPhoneFull() {
+        var dial = el("regDial") ? el("regDial").textContent : "+254";
+        var raw = el("regPhone") ? el("regPhone").value.trim().replace(/[^0-9]/g, "").replace(/^0+/, "") : "";
+        return raw ? (dial + raw) : "";
+      }
+
+      window.resetOtp = function () {
+        verifiedPhone = "";
+        if (el("regOtpMsg")) {
+          el("regOtpMsg").textContent = "Send OTP to your phone number and verify.";
+          el("regOtpMsg").style.color = "#94a3b8";
+        }
+      };
+
+      window.sendOtp = function () {
+        var full = getPhoneFull();
+        if (!full || full.replace(/[^0-9]/g, "").length < 8) return toast("Enter a valid phone number");
+        verifiedPhone = "";
+        fetch(API + "/api/auth/send-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            countryCode: el("regCountry") ? el("regCountry").value : "KE",
+            dialCode: el("regDial") ? el("regDial").textContent : "+254",
+            phoneNumber: el("regPhone") ? el("regPhone").value.trim() : "",
+            fullPhone: full
+          })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (!d || d.error) return toast((d && d.error) || "Failed to send OTP");
+          if (d.devOtp && el("regOtp")) el("regOtp").value = d.devOtp;
+          if (el("regOtpMsg")) {
+            el("regOtpMsg").textContent = "OTP sent to " + full + (d.devOtp ? " (OTP: " + d.devOtp + ")" : "");
+            el("regOtpMsg").style.color = "#fde68a";
+          }
+          toast("OTP sent to " + full);
+        }).catch(function () { toast("Connection error"); });
+      };
+
+      window.verifyOtp = function () {
+        var full = getPhoneFull();
+        var code = el("regOtp") ? el("regOtp").value.trim() : "";
+        if (!full) return toast("Enter phone number first");
+        if (!code) return toast("Enter OTP code first");
+        fetch(API + "/api/auth/verify-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fullPhone: full, otpCode: code })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (!d || d.error) return toast((d && d.error) || "OTP verification failed");
+          verifiedPhone = full;
+          if (el("regOtpMsg")) {
+            el("regOtpMsg").textContent = "OTP verified for " + full;
+            el("regOtpMsg").style.color = "#86efac";
+          }
+          toast("OTP verified");
+        }).catch(function () { toast("Connection error"); });
+      };
+
+      window.submitAuth = function (mode) {
+        var u = el("authUser") ? el("authUser").value.trim() : "";
+        var p = el("authPass") ? el("authPass").value.trim() : "";
+        if (!u || !p) return toast("Enter username and password");
+
+        var payload = { username: u, password: p };
+        if (mode === "register") {
+          if (p.length < 8) return toast("Password must be at least 8 characters");
+          var full = getPhoneFull();
+          var otp = el("regOtp") ? el("regOtp").value.trim() : "";
+          if (!full || full.replace(/[^0-9]/g, "").length < 8) return toast("Enter valid phone number");
+          if (!otp) return toast("Send and enter OTP code");
+          if (verifiedPhone !== full) return toast("Click Verify OTP first");
+          payload.countryCode = el("regCountry") ? el("regCountry").value : "KE";
+          payload.dialCode = el("regDial") ? el("regDial").textContent : "+254";
+          payload.phoneNumber = el("regPhone") ? el("regPhone").value.trim() : "";
+          payload.fullPhone = full;
+          payload.otpCode = otp;
+        }
+
+        fetch(API + "/api/auth/" + mode, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (!d || d.error) return toast((d && d.error) || "Auth error");
+          if (d.user) {
+            sessionUser = {
+              id: d.user.id,
+              username: d.user.username || u,
+              full_phone: d.user.full_phone || payload.fullPhone || "",
+              balance_usd: parseFloat(d.user.balance_usd || 0)
+            };
+            balUsd = sessionUser.balance_usd;
+            localStorage.setItem("apex_session_user", JSON.stringify(sessionUser));
+            syncUi();
+          }
+          toast(d.message || "Success");
+          window.closeModal("authModal");
+        }).catch(function () { toast("Connection error"); });
+      };
+
+      window.submitDeposit = function () {
+        if (!isAuth()) return window.openAuthModal("login");
+        var net = el("depNet") ? el("depNet").value : "usdttrc20";
+        var amt = parseFloat(el("depAmt") ? el("depAmt").value : "0");
+        var txid = el("depTxid") ? el("depTxid").value.trim() : "";
+        if (!Number.isFinite(amt) || amt < MIN_USD || !txid) return toast("Enter USD amount (min $1.00) and TXID");
+        fetch(API + "/api/crypto/txid/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId: uid(), amountUsd: amt, network: net, txid: txid })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          toast(d.message || d.error || "TXID submitted");
+          if (el("depTxid")) el("depTxid").value = "";
+          window.closeModal("depModal");
+        }).catch(function () { toast("Connection error"); });
+      };
+
+      /* === AVIATOR RNG ENGINE === */
+      var histList = [1.83, 1.00, 1.16, 1.18, 2.15, 1.22, 18.27, 1.09, 1.41, 3.12, 2.04, 6.97, 1.45, 4.30];
+      var prevRoundPlayers = [];
+      var topWinsList = [
+        { player: "w***8", initial: "W", color: "#e11d48", stake: 250, mult: 18.27, win: 4567.50 },
+        { player: "k***3", initial: "K", color: "#2563eb", stake: 120, mult: 11.40, win: 1368.00 },
+        { player: "m***1", initial: "M", color: "#16a34a", stake: 80,  mult: 8.65,  win: 692.00 },
+        { player: "a***7", initial: "A", color: "#d97706", stake: 50,  mult: 6.97,  win: 348.50 }
+      ];
+      var phase = "COUNTDOWN", mult = 1.00, crashTarget = 6.97, phaseTs = performance.now();
+      var COUNT_MS = 2600, PAUSE_MS = 2200, lbTab = "all", roomTotal = 2667, simPlayers = [];
+      var slotState = { 1: { queued: null, active: null }, 2: { queued: null, active: null } };
+
+      window.openAviatorScreen = function () {
+        if (!isAuth()) return window.openAuthModal("login");
+        if (el("avScreen")) el("avScreen").classList.add("open");
+        setTimeout(function () { resizeCanvas(); drawScene(mult, phase === "CRASHED"); }, 30);
+      };
+      window.closeAviatorScreen = function () { if (el("avScreen")) el("avScreen").classList.remove("open"); };
+
+      function chipCls(v) {
+        var n = Number(v);
+        if (n < 2.0) return "c-blue";
+        if (n >= 10.0) return "c-red";
+        return "c-purp";
+      }
+      function renderHistory() {
+        var row = el("avHistRow");
+        if (row) row.innerHTML = histList.slice(0, 14).map(function (x) { return '<span class="av-hchip ' + chipCls(x) + '">' + Number(x).toFixed(2) + "x</span>"; }).join("");
+        var box = el("avHistAllBox");
+        if (box && box.style.display !== "none") box.innerHTML = histList.slice(0, 28).map(function (x) { return '<span class="av-hchip ' + chipCls(x) + '">' + Number(x).toFixed(2) + "x</span>"; }).join("");
+      }
+      window.toggleHistAll = function () {
+        var box = el("avHistAllBox");
+        if (!box) return;
+        box.style.display = box.style.display === "none" ? "flex" : "none";
+        renderHistory();
+      };
+
+      function getStakeVal(p) {
+        var v = parseFloat(el("p" + p + "-stake") ? el("p" + p + "-stake").value : "1");
+        return Number.isFinite(v) && v >= MIN_USD ? v : MIN_USD;
+      }
+      window.setStake = function (p, val) { if (el("p" + p + "-stake")) el("p" + p + "-stake").value = Math.max(MIN_USD, val).toFixed(2); window.syncBtnLabel(p); };
+      window.stepStake = function (p, d) { window.setStake(p, getStakeVal(p) + d); };
+      window.setMode = function (p, m) {
+        if (el("p" + p + "-m-bet")) el("p" + p + "-m-bet").classList.toggle("on", m === "bet");
+        if (el("p" + p + "-m-auto")) el("p" + p + "-m-auto").classList.toggle("on", m === "auto");
+        if (el("p" + p + "-auto-panel")) el("p" + p + "-auto-panel").classList.toggle("show", m === "auto");
+      };
+      function isAutoBet(p) { return Boolean(el("p" + p + "-aplay") && el("p" + p + "-aplay").checked); }
+      function isAutoCash(p) { return Boolean(el("p" + p + "-acash") && el("p" + p + "-acash").checked); }
+      function getAutoMult(p) {
+        var m = parseFloat(el("p" + p + "-amult") ? el("p" + p + "-amult").value : "2.00");
+        return Number.isFinite(m) && m >= 1.05 ? m : 2.00;
+      }
+      window.onAutoPlayChange = function (p) {
+        if (!isAuth()) { if (el("p" + p + "-aplay")) el("p" + p + "-aplay").checked = false; return window.openAuthModal("login"); }
+        if (isAutoBet(p)) {
+          var st = getStakeVal(p);
+          if (st > balUsd) { if (el("p" + p + "-aplay")) el("p" + p + "-aplay").checked = false; return toast("Insufficient USD balance"); }
+          if (phase === "COUNTDOWN" && !slotState[p].active && slotState[p].queued === null) slotState[p].queued = st;
+          toast("Panel " + p + " Auto Bet ON");
+        } else { slotState[p].queued = null; }
+        window.syncBtnLabel(p);
+      };
+      window.syncBtnLabel = function (p) {
+        var btn = el("p" + p + "-btn");
+        if (!btn) return;
+        var st = slotState[p], val = getStakeVal(p);
+        btn.classList.remove("queued", "cashout");
+        if (phase === "FLYING" && st.active && !st.active.cashed) {
+          btn.classList.add("cashout");
+          btn.innerHTML = "CASH OUT<br/><span>$" + (st.active.stake * mult).toFixed(2) + " USD</span>";
+        } else if (st.queued !== null) {
+          btn.classList.add("queued");
+          btn.innerHTML = "QUEUED<br/><span>Cancel ($" + st.queued.toFixed(2) + ")</span>";
+        } else {
+          btn.innerHTML = 'Bet<br/><span id="p' + p + '-btn-sub">' + val.toFixed(2) + " USD</span>";
+        }
+      };
+      function syncBothBtns() { window.syncBtnLabel(1); window.syncBtnLabel(2); }
+
+      window.onPanelClick = function (p) {
+        if (!isAuth()) return window.openAuthModal("login");
+        var st = slotState[p];
+        if (phase === "FLYING" && st.active && !st.active.cashed) { doCashOut(p, mult, false); return; }
+        if (st.queued !== null) {
+          st.queued = null;
+          if (el("p" + p + "-aplay")) el("p" + p + "-aplay").checked = false;
+          window.syncBtnLabel(p);
+          return toast("Panel " + p + " bet cancelled");
+        }
+        var stake = getStakeVal(p);
+        if (stake < MIN_USD) return toast("Minimum stake is $1.00 USD");
+        if (stake > balUsd) return toast("Insufficient USD balance");
+        st.queued = stake;
+        window.syncBtnLabel(p);
+        toast("Panel " + p + ": $" + stake.toFixed(2) + " USD queued");
+      };
+
+      function doCashOut(p, atMult, autoFlag) {
+        var st = slotState[p];
+        if (!st.active || st.active.cashed) return;
+        st.active.cashed = true; st.active.cashMult = atMult;
+        var winAmt = +(st.active.stake * atMult).toFixed(2);
+        st.active.win = winAmt;
+        balUsd = +(balUsd + winAmt).toFixed(2);
+        sessionUser.balance_usd = balUsd;
+        localStorage.setItem("apex_session_user", JSON.stringify(sessionUser));
+        syncUi();
+        toast((autoFlag ? "Auto Cash " : "Cashed ") + "P" + p + " @ " + atMult.toFixed(2) + "x (+$" + winAmt.toFixed(2) + ")");
+        settleAv(p, st.active.stake, true, atMult, crashTarget, autoFlag);
+        renderBoard(mult, phase === "CRASHED");
+        window.syncBtnLabel(p);
+      }
+
+      function settleAv(p, stakeUsd, cashedOut, cashOutMultiplier, crashPoint, autoCashOut) {
+        if (!isAuth()) return;
+        fetch(API + "/api/aviator/round", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId: uid(), panel: p, stakeUsd: stakeUsd, cashedOut: cashedOut, cashOutMultiplier: cashOutMultiplier, crashPoint: crashPoint, autoCashOut: Boolean(autoCashOut) })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (d && typeof d.balanceUsd === "number" && Number.isFinite(d.balanceUsd)) {
+            balUsd = d.balanceUsd;
+            sessionUser.balance_usd = balUsd;
+            localStorage.setItem("apex_session_user", JSON.stringify(sessionUser));
+            syncUi();
+          }
+        }).catch(function () {});
+      }
+
+      function createPlayers() {
+        var stakes = [250, 140, 95, 60, 45, 30, 20, 15, 10, 5, 2, 1];
+        var names = ["b***9", "b***d", "b***5", "b***8", "b***0", "b***7", "b***3", "b***6", "k***2", "m***4", "a***8", "j***1", "s***6", "t***9", "w***3", "n***7", "d***2", "p***5"];
+        var cols = ["#2563eb", "#16a34a", "#e11d48", "#d97706", "#7c3aed", "#0891b2"];
+        roomTotal = 2200 + Math.floor(Math.random() * 1400);
+        var list = [];
+        for (var i = 0; i < 18; i++) {
+          var n = names[i % names.length];
+          list.push({ player: n, initial: n.charAt(0).toUpperCase(), color: cols[i % cols.length], stake: stakes[i % stakes.length], cashAt: +(1.08 + Math.random() * 5.2).toFixed(2), cashed: false, win: 0, out: false });
+        }
+        return list;
+      }
+
+      window.switchLbTab = function (t) {
+        lbTab = t;
+        ["all", "prev", "top"].forEach(function (k) { if (el("tab-" + k)) el("tab-" + k).classList.toggle("active", k === t); });
+        renderBoard(mult, phase === "CRASHED");
+      };
+
+      function renderBoard(curM, crashed) {
+        var sumWin = 0, cashedNum = 0;
+        simPlayers.forEach(function (p) {
+          if (!p.cashed && !p.out) {
+            if (curM >= p.cashAt && (!crashed || p.cashAt <= curM)) { p.cashed = true; p.win = +(p.stake * p.cashAt).toFixed(2); }
+            else if (crashed) { p.out = true; }
+          }
+          if (p.cashed) { sumWin += p.win; cashedNum += 1; }
+        });
+        [1, 2].forEach(function (n) { var act = slotState[n].active; if (act && act.cashed) { sumWin += act.win; cashedNum += 1; } });
+        var activeSlots = simPlayers.length + (slotState[1].active ? 1 : 0) + (slotState[2].active ? 1 : 0);
+        var shownCashed = Math.min(roomTotal, Math.round((cashedNum / Math.max(1, activeSlots)) * roomTotal));
+        var pct = Math.min(100, Math.round((shownCashed / Math.max(1, roomTotal)) * 100));
+        if (el("avRoomCnt")) el("avRoomCnt").textContent = roomTotal.toLocaleString("en-US");
+        if (el("lbRatio")) el("lbRatio").textContent = shownCashed + "/" + roomTotal + " Bets";
+        if (el("lbBar")) el("lbBar").style.width = pct + "%";
+        if (el("lbTotalWin")) el("lbTotalWin").textContent = "$" + sumWin.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        var box = el("lbRows");
+        if (!box) return;
+        if (lbTab === "prev") {
+          box.innerHTML = prevRoundPlayers.length ? prevRoundPlayers.map(function (p) {
+            var w = p.win > 0;
+            return '<div class="av-trow ' + (w ? "won-row" : "") + '"><div class="av-p-chip"><span class="av-p-av" style="background:' + p.color + ';">' + p.initial + '</span><span>' + p.player + '</span></div><div>$' + p.stake.toFixed(2) + '</div><div class="' + (w ? "av-x-win" : "av-x-out") + '">' + (w ? p.cashAt.toFixed(2) + "x" : "-") + '</div><div class="' + (w ? "av-w-win" : "av-w-dim") + '">' + (w ? "$" + p.win.toFixed(2) : "$0.00") + '</div></div>';
+          }).join("") : '<div style="font-size:11px; color:#94a3b8; padding:8px;">Waiting for previous round...</div>';
+          return;
+        }
+        if (lbTab === "top") {
+          box.innerHTML = topWinsList.map(function (t) {
+            return '<div class="av-trow won-row"><div class="av-p-chip"><span class="av-p-av" style="background:' + t.color + ';">' + t.initial + '</span><span>' + t.player + '</span></div><div>$' + t.stake.toFixed(2) + '</div><div class="av-x-win">' + t.mult.toFixed(2) + 'x</div><div class="av-w-win">$' + t.win.toFixed(2) + '</div></div>';
+          }).join("");
+          return;
+        }
+        box.innerHTML = simPlayers.map(function (p) {
+          var xCls = p.cashed ? "av-x-win" : (p.out ? "av-x-out" : "av-x-fly");
+          var xTxt = p.cashed ? p.cashAt.toFixed(2) + "x" : (p.out ? "-" : curM.toFixed(2) + "x");
+          var wCls = p.cashed ? "av-w-win" : "av-w-dim";
+          var wTxt = p.cashed ? "$" + p.win.toFixed(2) : (p.out ? "$0.00" : "-");
+          return '<div class="av-trow ' + (p.cashed ? "won-row" : "") + '"><div class="av-p-chip"><span class="av-p-av" style="background:' + p.color + ';">' + p.initial + '</span><span>' + p.player + '</span></div><div>$' + p.stake.toFixed(2) + '</div><div class="' + xCls + '">' + xTxt + '</div><div class="' + wCls + '">' + wTxt + '</div></div>';
+        }).join("");
+      }
+
+      function localRng() {
+        var u = Math.max(0.0001, Math.random());
+        return +Math.min(150, Math.max(1.01, 0.99 / u)).toFixed(2);
+      }
+
+      function goCountdown(now) {
+        phase = "COUNTDOWN"; mult = 1.00; phaseTs = now; simPlayers = createPlayers();
+        [1, 2].forEach(function (n) {
+          slotState[n].active = null;
+          if (isAuth() && isAutoBet(n) && slotState[n].queued === null) {
+            var st = getStakeVal(n);
+            if (st <= balUsd) slotState[n].queued = st;
+          }
+        });
+        if (el("avMultDisp")) { el("avMultDisp").className = "av-big-mult"; el("avMultDisp").textContent = "1.00x"; }
+        if (el("avPhaseDisp")) el("avPhaseDisp").textContent = "RNG Next Round...";
+        drawScene(1.00, false); renderBoard(1.00, false); syncBothBtns();
+      }
+
+      function goFlight(now) {
+        phase = "FLYING"; mult = 1.00; crashTarget = localRng(); phaseTs = now;
+        fetch(API + "/api/aviator/rng-round").then(function (r) { return r.json(); }).then(function (d) {
+          if (d && typeof d.crashPoint === "number" && d.crashPoint >= 1.0 && phase === "FLYING" && mult < d.crashPoint) crashTarget = d.crashPoint;
+        }).catch(function () {});
+        [1, 2].forEach(function (n) {
+          slotState[n].active = null;
+          var q = slotState[n].queued; slotState[n].queued = null;
+          if (isAuth() && q !== null && q <= balUsd) {
+            balUsd = +(balUsd - q).toFixed(2);
+            sessionUser.balance_usd = balUsd;
+            localStorage.setItem("apex_session_user", JSON.stringify(sessionUser));
+            syncUi();
+            slotState[n].active = { stake: q, cashed: false, cashMult: 0, win: 0 };
+          }
+        });
+        if (el("avMultDisp")) { el("avMultDisp").className = "av-big-mult"; el("avMultDisp").textContent = "1.00x"; }
+        if (el("avPhaseDisp")) el("avPhaseDisp").textContent = "Flying (RNG)";
+        drawScene(1.00, false); renderBoard(1.00, false); syncBothBtns();
+      }
+
+      function goCrash(now) {
+        phase = "CRASHED"; phaseTs = now;
+        var fin = crashTarget, low = fin < 2.00;
+        prevRoundPlayers = simPlayers.map(function (p) { return { player: p.player, initial: p.initial, color: p.color, stake: p.stake, cashAt: p.cashAt, win: p.win }; });
+        if (fin >= 5.0) {
+          topWinsList.unshift({ player: "rng***" + Math.floor(1 + Math.random() * 8), initial: "R", color: "#e11d48", stake: 25, mult: fin, win: +(25 * fin).toFixed(2) });
+          topWinsList = topWinsList.slice(0, 8);
+        }
+        if (el("avMultDisp")) { el("avMultDisp").textContent = fin.toFixed(2) + "x"; el("avMultDisp").className = "av-big-mult " + (low ? "crash-low" : "crash-hi"); }
+        if (el("avPhaseDisp")) el("avPhaseDisp").textContent = "FLEW AWAY @ " + fin.toFixed(2) + "x";
+        histList.unshift(fin); renderHistory(); renderBoard(fin, true);
+        [1, 2].forEach(function (n) {
+          var act = slotState[n].active;
+          if (act) { if (!act.cashed) settleAv(n, act.stake, false, 0, fin, isAutoCash(n)); slotState[n].active = null; }
+        });
+        drawScene(fin, true); syncBothBtns();
+      }
+
+      function loop(now) {
+        if (phase === "COUNTDOWN") {
+          var rem = Math.max(0.1, (COUNT_MS - (now - phaseTs)) / 1000).toFixed(1);
+          if (el("avPhaseDisp")) el("avPhaseDisp").textContent = "Next RNG round in " + rem + "s";
+          if (now - phaseTs >= COUNT_MS) goFlight(now);
+        } else if (phase === "FLYING") {
+          var sec = (now - phaseTs) / 1000, sp = 1 + Math.max(0, mult - 2.0) * 0.05;
+          var nextM = +(Math.floor((1 + Math.pow(sec * 0.16 * sp, 1.32)) * 100) / 100).toFixed(2);
+          if (nextM !== mult) {
+            mult = nextM;
+            if (el("avMultDisp")) el("avMultDisp").textContent = mult.toFixed(2) + "x";
+            [1, 2].forEach(function (n) {
+              var act = slotState[n].active;
+              if (act && !act.cashed && isAutoCash(n)) { var tgt = getAutoMult(n); if (mult >= tgt) doCashOut(n, tgt, true); }
+            });
+            drawScene(mult, false); renderBoard(mult, false); syncBothBtns();
+          }
+          if (mult >= crashTarget) goCrash(now);
+        } else if (phase === "CRASHED") {
+          if (now - phaseTs >= PAUSE_MS) goCountdown(now);
+        }
+        requestAnimationFrame(loop);
+      }
+
+      function resizeCanvas() {
+        var c = el("avMainCanvas");
+        if (!c || !c.parentElement) return;
+        var r = c.parentElement.getBoundingClientRect();
+        c.width = Math.max(280, Math.floor(r.width));
+        c.height = Math.max(220, Math.floor(r.height));
+      }
+
+      function drawScene(m, crashed) {
+        var c = el("avMainCanvas");
+        if (!c) return;
+        var ctx = c.getContext("2d"), w = c.width, h = c.height;
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#050609"; ctx.fillRect(0, 0, w, h);
+        var cx = w * 0.10, cy = h * 0.88, rays = 18, rot = (m - 1) * 0.25;
+        for (var i = 0; i < rays; i++) {
+          var a1 = (i / rays) * Math.PI * 2 + rot, a2 = a1 + (Math.PI / rays) * 0.5;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, Math.max(w, h) * 1.6, a1, a2); ctx.closePath();
+          ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.035)" : "rgba(225,29,72,0.045)"; ctx.fill();
+        }
+        var prog = Math.min(1, Math.max(0.05, (m - 1) / 8.0));
+        var endX = cx + (w * 0.78) * Math.pow(prog, 0.72), endY = cy - (h * 0.70) * Math.pow(prog, 0.84);
+        var ctrlX = cx + (endX - cx) * 0.56, ctrlY = cy;
+        var grad = ctx.createLinearGradient(0, endY, 0, cy);
+        grad.addColorStop(0, crashed && m < 2 ? "rgba(59,130,246,0.35)" : "rgba(225,29,72,0.45)");
+        grad.addColorStop(1, "rgba(136,19,55,0.08)");
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.quadraticCurveTo(ctrlX, ctrlY, endX, endY); ctx.lineTo(endX, cy); ctx.closePath();
+        ctx.fillStyle = grad; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
+        ctx.strokeStyle = crashed && m < 2 ? "#60a5fa" : "#ff2e55"; ctx.lineWidth = 4.5; ctx.stroke();
+
+        var ang = -0.35 - prog * 0.25, prop = Math.sin(performance.now() * 0.06) * 10;
+        ctx.save(); ctx.translate(endX, endY); ctx.rotate(ang);
+        ctx.fillStyle = crashed && m < 2 ? "#3b82f6" : "#ff2e55";
+        ctx.beginPath(); ctx.moveTo(22, 0); ctx.quadraticCurveTo(6, -8, -14, -6); ctx.lineTo(-22, -12); ctx.lineTo(-17, 0); ctx.lineTo(-22, 10); ctx.lineTo(-12, 6); ctx.quadraticCurveTo(8, 7, 22, 0); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(23, -prop); ctx.lineTo(23, prop); ctx.stroke();
+        ctx.restore();
+      }
+
+      window.addEventListener("resize", function () { resizeCanvas(); drawScene(mult, phase === "CRASHED"); });
+
+      initCountrySelect();
+      renderVirtuals();
+      syncUi();
+      renderHistory();
+      simPlayers = createPlayers();
+      renderBoard(1.00, false);
+      resizeCanvas();
+      drawScene(1.00, false);
+      phaseTs = performance.now();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

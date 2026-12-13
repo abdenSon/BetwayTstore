@@ -1,16 +1,11 @@
 const { Pool } = require('pg');
-require('dotenv').config();
+
+const connectionString =
+  process.env.DATABASE_URL ||
+  `postgresql://${process.env.USER || 'postgres'}@127.0.0.1:5432/postgres`;
 
 const pool = new Pool({
-    user: 'u0_a279',
-    host: 'localhost',
-    database: 'betting_db',
-    password: '',
-    port: 5432,
+  connectionString
 });
-
-pool.connect()
-    .then(() => console.log('Connected to PostgreSQL database successfully!'))
-    .catch(err => console.error('Database connection error:', err.stack));
 
 module.exports = pool;

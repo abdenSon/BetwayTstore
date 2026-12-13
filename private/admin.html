@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BetwayTstore Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;text-align:center;background:#FFFFFF;margin:0;padding:10px}
+h2{margin:10px 0}
+h3{margin:15px 0 5px 0;text-align:left}
+input,select{width:100%;max-width:380px;padding:12px;margin:6px 0;border:1px solid #DDDDDD;border-radius:12px;font-size:16px}
+button{width:100%;max-width:380px;padding:12px;background:#00A651;color:#FFFFFF;border:none;border-radius:10px;font-size:16px;font-weight:bold;margin-top:10px}
+.card{width:100%;max-width:400px;margin:10px auto;background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px;padding:14px;text-align:left}
+.hidden{display:none}
+label{display:block;text-align:left;font-size:13px;color:#555;margin-top:10px}
+.delBtn{background:#CC0000;color:#FFFFFF;border:none;padding:6px 12px;border-radius:8px;font-size:13px;width:auto;margin-left:5px}
+.smallBtn{background:#EEEEEE;color:#000000}
+</style>
+</head>
+<body>
+<div id="loginBox">
+<h2>Admin Login</h2>
+<p>Enter admin password</p>
+<label>Admin Password</label>
+<input type="password" id="adminPass" placeholder="Enter Admin Password">
+<button onclick="checkAdmin()">Go admin</button>
+<p id="msg" style="color:red"></p>
+</div>
+<div id="adminBox" class="hidden">
+<h2>ADMIN PANEL</h2>
+<div class="card">
+<h3>ADD NEW CODE</h3>
+<label>Chagua Kundi</label>
+<select id="cat">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="high">High</option>
+</select>
+<label>Booking Code</label>
+<input type="text" id="code" placeholder="Booking Code Example 87CXV2">
+<label>Match</label>
+<input type="text" id="match" placeholder="Match Example 8 matches">
+<label>Odds</label>
+<input type="text" id="odds" placeholder="Odds Example 12.5">
+<button onclick="addCode()">ADD CODE</button>
+</div>
+<div class="card">
+<h3>Small Codes</h3>
+<div id="smallList">Loading...</div>
+<h3>Medium Codes</h3>
+<div id="mediumList">Loading...</div>
+<h3>High Codes</h3>
+<div id="highList">Loading...</div>
+<button onclick="deleteAll()" style="background:#CC0000">DELETE ALL CODES</button>
+</div>
+<div class="card">
+<h3>USERS PANEL - People Have Joined</h3>
+<button onclick="loadUsers()">View Users</button>
+<div id="usersList" style="margin-top:10px;text-align:left"></div>
+</div>
+<div class="card">
+<button onclick="window.location.href='/'" class="smallBtn">Go to Public Site</button>
+<button onclick="logoutAdmin()" class="smallBtn">Logout Admin</button>
+</div>
+</div>
+<script>
+var ADMIN_PASS = "30833collo())A";
+var codes = {small:[], medium:[], high:[]};
+function checkAdmin(){ var p = document.getElementById("adminPass").value; if(p === ADMIN_PASS){ document.getElementById("loginBox").classList.add("hidden"); document.getElementById("adminBox").classList.remove("hidden"); sessionStorage.setItem("isAdmin","yes"); load(); } else { document.getElementById("msg").textContent = "Incorrect password, try again"; } }
+function logoutAdmin(){ sessionStorage.removeItem("isAdmin"); document.getElementById("adminBox").classList.add("hidden"); document.getElementById("loginBox").classList.remove("hidden"); document.getElementById("adminPass").value = ""; }
+function load(){ fetch("/api/codes").then(function(r){ return r.json(); }).then(function(d){ codes = d; if(!codes.small){ codes = {small:[], medium:[], high:[]}; } render(); }); }
+function render(){ var cats = ["small","medium","high"]; for(var i=0;i<cats.length;i++){ var cat = cats[i]; var el = document.getElementById(cat + "List"); if(!codes[cat] || codes[cat].length === 0){ el.innerHTML = "<p style='color:red'>Unavailable - Code Not Added Right Now</p>"; } else { var html = ""; for(var j=0;j<codes[cat].length;j++){ var c = codes[cat][j]; var codeText = c.code || c; var matchText = c.match || ""; var oddsText = c.odds || ""; html += "<div class='card'>" + codeText + "<br>" + matchText + "<br>Odds: " + oddsText + "<button class='delBtn' onclick=\"delCode('" + cat + "'," + j + ")\">Delete</button></div>"; } el.innerHTML = html; } } }
+function save(){ fetch("/api/codes", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(codes)}).then(function(){ load(); }); }
+function addCode(){ var cat = document.getElementById("cat").value; var code = document.getElementById("code").value.trim(); var match = document.getElementById("match").value.trim(); var odds = document.getElementById("odds").value.trim(); if(!code || !match || !odds){ alert("Jaza zote, code, match na odds"); return; } if(!codes[cat]){ codes[cat] = []; } codes[cat].push({code: code, match: match, odds: odds}); document.getElementById("code").value = ""; document.getElementById("match").value = ""; document.getElementById("odds").value = ""; save(); }
+function delCode(cat, idx){ codes[cat].splice(idx,1); save(); }
+function deleteAll(){ if(confirm("Una uhakika unataka kufuta codes zote")){ codes = {small:[], medium:[], high:[]}; save(); } }
+function loadUsers(){ fetch("/api/users").then(function(r){ return r.json(); }).then(function(users){ var el = document.getElementById("usersList"); if(!users || users.length === 0){ el.innerHTML = "<p>NO USERS JOINED</p>"; return; } var html = ""; for(var i=0;i<users.length;i++){ var u = users[i]; html += "<div class='card'>Name: " + (u.name || u.phone) + "<br>Phone: " + u.phone + "<br>Password: " + (u.password || "No Password") + "<br>IP: " + (u.ip || "Unknown") + "<br>Time: " + (u.date || u.time || "Unknown") + "</div>"; } el.innerHTML = html; }); }
+if(sessionStorage.getItem("isAdmin") === "yes"){ document.getElementById("loginBox").classList.add("hidden"); document.getElementById("adminBox").classList.remove("hidden"); load(); }
+</script>
+</body>
+</html>
+
+
