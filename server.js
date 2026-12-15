@@ -10,7 +10,7 @@ const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejec
 async function initDb(){
 try{
 await pool.query("CREATE TABLE IF NOT EXISTS codes(id SERIAL PRIMARY KEY, category TEXT, code TEXT, odds TEXT, match TEXT, created_at TIMESTAMP DEFAULT NOW())");
-await pool.query("CREATE TABLE IF NOT EXISTS users(id SERIAL PRIMARY KEY, phone TEXT, ip TEXT, created_at TIMESTAMP DEFAULT NOW())");
+await pool.query("CREATE TABLE IF NOT EXISTS users(id SERIAL PRIMARY KEY, phone TEXT, name TEXT, password TEXT, ip TEXT, created_at TIMESTAMP DEFAULT NOW())");
 console.log("DB READY");
 }catch(e){console.log("DB ERROR", e.message)}
 }
@@ -63,21 +63,21 @@ res.json({ok:true});
 app.post('/api/signup', async function(req,res){
 try{
 let ip = getIp(req);
-await pool.query("INSERT INTO users(phone,ip) VALUES($1,$2)",[req.body.phone||req.body.number||"", ip]);
+await pool.query("INSERT INTO users(phone,name,password,ip) VALUES($1,$2,$3,$4)",[req.body.phone||req.body.number||"", req.body.name||"", req.body.password||"", ip]);
 res.json({ok:true,ip:ip});
 }catch(e){res.json({ok:true})}
 });
 app.post('/api/save-user', async function(req,res){
 try{
 let ip = getIp(req);
-await pool.query("INSERT INTO users(phone,ip) VALUES($1,$2)",[req.body.phone||req.body.number||"", ip]);
+await pool.query("INSERT INTO users(phone,name,password,ip) VALUES($1,$2,$3,$4)",[req.body.phone||req.body.number||"", req.body.name||"", req.body.password||"", ip]);
 res.json({ok:true,ip:ip});
 }catch(e){res.json({ok:true})}
 });
 app.post('/api/login', async function(req,res){
 try{
 let ip = getIp(req);
-await pool.query("INSERT INTO users(phone,ip) VALUES($1,$2)",[req.body.phone||req.body.number||"", ip]);
+await pool.query("INSERT INTO users(phone,name,password,ip) VALUES($1,$2,$3,$4)",[req.body.phone||req.body.number||"", req.body.name||"", req.body.password||"", ip]);
 res.json({ok:true,ip:ip});
 }catch(e){res.json({ok:true})}
 });
