@@ -36,7 +36,7 @@ res.json(out);
 app.post('/api/codes', async function(req,res){
 try{
 let d = req.body;
-await pool.query("DELETE FROM codes");
+
 for(let cat of ['small','medium','high']){
 let arr = d[cat] || [];
 for(let it of arr){
