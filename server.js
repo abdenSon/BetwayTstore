@@ -33,6 +33,7 @@ else out.small.push(item);
 res.json(out);
 }catch(e){res.json({small:[],medium:[],high:[]})}
 });
+app.get("/api/debug", async function(req,res){ try{ let r = await pool.query("SELECT * FROM codes ORDER BY id DESC"); res.json({raw:r.rows, count:r.rows.length}); }catch(e){ res.json({error:e.message}); } });
 app.post("/api/codes", async function(req,res){
  try{
   let b = req.body || {};
