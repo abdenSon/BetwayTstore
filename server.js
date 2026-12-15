@@ -21,17 +21,18 @@ if(ip.includes(",")) ip = ip.split(",")[0].trim();
 return ip;
 }
 app.get('/admin', function(req,res){res.sendFile(path.join(__dirname,'private','admin.html'))});
-app.get('/api/codes', async function(req,res){
-try{
-let r = await pool.query("SELECT _ FROM codes ORDER BY id DESC");
-let out = { small:[], medium:[], high:[] };
-r.rows.forEach(function(c){
-let item = { id:c.id, code:c.code, odds:c.odds, match:c.match };
-if(out[c.category]) out[c.category].push(item);
-else out.small.push(item);
-});
-res.json(out);
-}catch(e){res.json({small:[],medium:[],high:[]})}
+app.get("/api/codes", async function(req,res){
+ res.set("Cache-Control", "no-store");
+ try{
+  let r = await pool.query("SELECT * FROM codes ORDER BY id DESC");
+  let out = {small:[], medium:[], high:[]};
+  r.rows.forEach(function(c){
+   let item = {id:c.id, code:c.code, odds:c.odds, match:c.match};
+   if(out[c.category]) out[c.category].push(item);
+   else out.small.push(item);
+  });
+  res.json(out);
+ }catch(e){ console.log("GET CODES ERROR", e.message); res.json({small:[], medium:[], high:[], _error:e.message, _raw:"GET FAILED"}); }
 });
 app.get("/api/debug", async function(req,res){ try{ let r = await pool.query("SELECT * FROM codes ORDER BY id DESC"); res.json({raw:r.rows, count:r.rows.length}); }catch(e){ res.json({error:e.message}); } });
 app.post("/api/codes", async function(req,res){
