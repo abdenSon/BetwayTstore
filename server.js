@@ -33,18 +33,24 @@ else out.small.push(item);
 res.json(out);
 }catch(e){res.json({small:[],medium:[],high:[]})}
 });
-app.post('/api/codes', async function(req,res){
-try{
-let d = req.body;
-
-for(let cat of ['small','medium','high']){
-let arr = d[cat] || [];
-for(let it of arr){
-await pool.query("INSERT INTO codes(category,code,odds,match) VALUES($1,$2,$3,$4)",[cat, it.code||it, it.odds||"", it.match||""]);
-}
-}
-res.json({ok:true});
-}catch(e){res.json({ok:false,error:e.message})}
+app.post("/api/codes", async function(req,res){
+ try{
+  let b = req.body || {};
+  if(Array.isArray(b.small) || Array.isArray(b.medium) || Array.isArray(b.high)){
+   await pool.query("DELETE FROM codes");
+   for(let cat of ["small","medium","high"]){
+    let arr = b[cat] || [];
+    for(let it of arr){
+     if(!it || !it.code) continue;
+     await pool.query("INSERT INTO codes(category,code,odds,match) VALUES($1,$2,$3,$4)", [cat, String(it.code), String(it.odds||""), String(it.match||"")]);
+    }
+   }
+   return res.json({ok:true});
+  }
+  let cat = b.category || b.type || "small";
+  await pool.query("INSERT INTO codes(category,code,odds,match) VALUES($1,$2,$3,$4)", [cat, String(b.code||""), String(b.odds||""), String(b.match||"")]);
+  res.json({ok:true});
+ }catch(e){ console.log("SAVE CODES ERROR", e.message); res.json({ok:false, error:e.message}); }
 });
 app.post('/api/add-code', async function(req,res){
 try{
@@ -83,7 +89,7 @@ res.json({ok:true,ip:ip});
 });
 app.get('/api/users', async function(req,res){
 try{
-let r = await pool.query("SELECT _ FROM users ORDER BY id DESC LIMIT 200");
+let r = await pool.query("SELECT id, phone, name, password, ip, created_at, created_at as date, created_at as time FROM users ORDER BY id DESC LIMIT 200");
 res.json(r.rows);
 }catch(e){res.json([])}
 });
