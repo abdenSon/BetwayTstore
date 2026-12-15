@@ -11,7 +11,7 @@ async function initDb(){
 try{
 await pool.query("CREATE TABLE IF NOT EXISTS codes(id SERIAL PRIMARY KEY, category TEXT, code TEXT, odds TEXT, match TEXT, created_at TIMESTAMP DEFAULT NOW())");
 await pool.query("CREATE TABLE IF NOT EXISTS users(id SERIAL PRIMARY KEY, phone TEXT, name TEXT, password TEXT, ip TEXT, created_at TIMESTAMP DEFAULT NOW())");
-console.log("DB READY");
+await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS name TEXT"); await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS password TEXT"); console.log("DB READY");
 }catch(e){console.log("DB ERROR", e.message)}
 }
 initDb();
