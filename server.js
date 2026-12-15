@@ -20,7 +20,7 @@ let ip = req.headers['x-forwarded-for'] || req.ip || "";
 if(ip.includes(",")) ip = ip.split(",")[0].trim();
 return ip;
 }
-app.get('/admin', function(req,res){res.sendFile(path.join(__dirname,'public','admin.html'))});
+app.get('/admin', function(req,res){res.sendFile(path.join(__dirname,'private','admin.html'))});
 app.get('/api/codes', async function(req,res){
 try{
 let r = await pool.query("SELECT _ FROM codes ORDER BY id DESC");
