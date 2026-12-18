@@ -60,6 +60,7 @@ img,iframe,table{max-width:100%}
 @media(max-width:360px){.logo{font-size:17px}.loginTopBtn.loggedIn{width:38px;height:38px}.hero h2{font-size:17px}.code{font-size:20px}.loginPaper h2{font-size:19px}.loginPaper label{font-size:16px}.loginBtn{width:80%;font-size:17px}.phoneRow select{width:36%}.phoneRow input{width:64%}}
 @media(min-width:600px){.card,.aboutBox{max-width:520px}.loginPaper{max-width:420px}}
 .tab-btn.active{background:#00A651 !important;color:white !important;} .tab.active{background:#00A651 !important;color:white !important;border-color:#00A651 !important;} </style>
+<style>#live-section{display:none !important;} body[data-tab="live"] #live-section{display:block !important;} body[data-tab="live"] #codes-section{display:none !important;}</style>
 </head>
 <body>
 <div style="text-align:center;margin:15px 0;"><a href="https://araplhn.org/4/9b28e8c597dda3c9edebf92195ba6fb5" target="_blank" style="display:block;background:#ffcc00;color:#000;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;">🔥 CLAIM TODAY'S PREMIUM CODES - CLICK HERE</a></div>
@@ -221,15 +222,12 @@ function searchHighlights(){var q=document.getElementById('hlSearch').value||'fo
 
 
 <script>
-function showTab(which){
   var live = document.getElementById('live-section');
   var codes = document.querySelectorAll('.code-card, .codes-box');
   // Tafuta container ya codes - kama haipo, ficha kila kitu isipokuwa live
   if(live){ live.style.display = (which==='live' ? 'block' : 'none'); }
   // Ficha / onyesha codes - tunatumia body class
   document.body.setAttribute('data-tab', which);
-  var btnC = document.getElementById('btn-codes');
-  var btnL = document.getElementById('btn-live');
   if(btnC) btnC.style.background = which==='codes' ? '#ffcc00' : '#333';
   if(btnC) btnC.style.color = which==='codes' ? '#000' : '#fff';
   if(btnL) btnL.style.background = which==='live' ? '#ffcc00' : '#333';
@@ -258,32 +256,25 @@ document.addEventListener('DOMContentLoaded', function(){
     bodyChildren.forEach(function(el){
       if(el.id==='live-section') return;
       if(el.tagName==='SCRIPT') return;
-      if(el.id==='top-nav-tabs') return;
       // Weka ndani ya codesBox
       codesBox.appendChild(el);
     });
     document.body.insertBefore(codesBox, live);
   }
   // Weka nav ya juu kama haipo
-  if(!document.getElementById('top-nav-tabs')){
     var nav = document.createElement('div');
-    nav.id='top-nav-tabs';
     nav.style.cssText='display:flex;gap:10px;justify-content:center;margin:15px;position:sticky;top:0;z-index:99;background:#fff;padding:10px;border-radius:10px;';
-    nav.innerHTML='<button onclick="showTab2(\'codes\')" id="btn-codes" style="flex:1;padding:12px;background:#ffcc00;border:none;border-radius:8px;font-weight:bold;">Booking Code</button><button onclick="showTab2(\'live\')" id="btn-live" style="flex:1;padding:12px;background:#333;color:#fff;border:none;border-radius:8px;font-weight:bold;">LiveScore</button>';
     document.body.insertBefore(nav, document.body.firstChild);
   }
-  window.showTab2 = function(which){
     var l = document.getElementById('live-section');
     var c = document.getElementById('codes-section');
     if(l) l.style.display = which==='live' ? 'block' : 'none';
     if(c) c.style.display = which==='codes' ? 'block' : 'none';
-    var bc=document.getElementById('btn-codes'), bl=document.getElementById('btn-live');
     if(bc){bc.style.background=which==='codes'?'#ffcc00':'#333'; bc.style.color=which==='codes'?'#000':'#fff';}
     if(bl){bl.style.background=which==='live'?'#ffcc00':'#333'; bl.style.color=which==='live'?'#000':'#fff';}
     window.scrollTo({top:0, behavior:'smooth'});
   };
   // Anza na Booking Code tu
-  window.showTab2('codes');
 });
 </script>
 
