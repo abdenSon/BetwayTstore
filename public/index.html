@@ -243,5 +243,49 @@ function showTab(which){
 }
 </script>
 
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var live = document.getElementById('live-section');
+  if(!live) return;
+  // Tengeneza box ya codes kama haipo
+  var codesBox = document.getElementById('codes-section');
+  if(!codesBox){
+    codesBox = document.createElement('div');
+    codesBox.id = 'codes-section';
+    // Hamisha kila kitu kabla ya live-section, isipokuwa nav ya juu na ads za juu, ndani ya codesBox
+    var bodyChildren = Array.from(document.body.children);
+    bodyChildren.forEach(function(el){
+      if(el.id==='live-section') return;
+      if(el.tagName==='SCRIPT') return;
+      if(el.id==='top-nav-tabs') return;
+      // Weka ndani ya codesBox
+      codesBox.appendChild(el);
+    });
+    document.body.insertBefore(codesBox, live);
+  }
+  // Weka nav ya juu kama haipo
+  if(!document.getElementById('top-nav-tabs')){
+    var nav = document.createElement('div');
+    nav.id='top-nav-tabs';
+    nav.style.cssText='display:flex;gap:10px;justify-content:center;margin:15px;position:sticky;top:0;z-index:99;background:#fff;padding:10px;border-radius:10px;';
+    nav.innerHTML='<button onclick="showTab2(\'codes\')" id="btn-codes" style="flex:1;padding:12px;background:#ffcc00;border:none;border-radius:8px;font-weight:bold;">Booking Code</button><button onclick="showTab2(\'live\')" id="btn-live" style="flex:1;padding:12px;background:#333;color:#fff;border:none;border-radius:8px;font-weight:bold;">LiveScore</button>';
+    document.body.insertBefore(nav, document.body.firstChild);
+  }
+  window.showTab2 = function(which){
+    var l = document.getElementById('live-section');
+    var c = document.getElementById('codes-section');
+    if(l) l.style.display = which==='live' ? 'block' : 'none';
+    if(c) c.style.display = which==='codes' ? 'block' : 'none';
+    var bc=document.getElementById('btn-codes'), bl=document.getElementById('btn-live');
+    if(bc){bc.style.background=which==='codes'?'#ffcc00':'#333'; bc.style.color=which==='codes'?'#000':'#fff';}
+    if(bl){bl.style.background=which==='live'?'#ffcc00':'#333'; bl.style.color=which==='live'?'#000':'#fff';}
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+  // Anza na Booking Code tu
+  window.showTab2('codes');
+});
+</script>
+
 </body>
 </html>
