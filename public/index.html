@@ -198,5 +198,50 @@ function searchTeam(){var q=document.getElementById('teamSearch').value;if(!q) r
 function searchHighlights(){var q=document.getElementById('hlSearch').value||'football highlights today';window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+' highlights'),' _blank'.trim());}
 </script>
 
+
+<div id="live-section" style="display:none;background:#111;padding:15px;border-radius:12px;margin:20px 0;color:#fff;">
+<h2 style="text-align:center;">⚽ LIVE SCORES</h2>
+<p style="text-align:center;font-size:13px;">Live matches now - goals and minutes</p>
+<input id="teamSearch" placeholder="Search team... e.g Arsenal" style="width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0;color:#000;">
+<button onclick="searchTeam()" style="width:100%;padding:12px;background:#ffcc00;border:none;border-radius:8px;font-weight:bold;">SEARCH LIVE SCORE</button>
+<div id="liveResult" style="margin-top:10px;font-size:14px;"></div>
+<div style="margin-top:12px;"><iframe src="https://www.scorebat.com/embed/livescore/" width="100%" height="500" style="border:none;border-radius:10px;background:#fff;"></iframe></div>
+<div style="display:flex;gap:10px;margin-top:12px;">
+<a href="https://www.betway.co.ke/live" target="_blank" style="flex:1;text-align:center;background:#00c853;color:#fff;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none;">WATCH LIVE ON BETWAY</a>
+<a href="https://www.supersport.com/football" target="_blank" style="flex:1;text-align:center;background:#e60000;color:#fff;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none;">WATCH ON SuperSport</a>
+</div>
+<h2 style="text-align:center;margin-top:20px;">🎬 HIGHLIGHTS</h2>
+<input id="hlSearch" placeholder="Search highlights... e.g Man City highlights" style="width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0;color:#000;">
+<button onclick="searchHighlights()" style="width:100%;padding:12px;background:#ff0000;color:#fff;border:none;border-radius:8px;font-weight:bold;">SEARCH HIGHLIGHTS</button>
+</div>
+<script>
+function searchTeam(){var q=document.getElementById('teamSearch').value;if(!q) return alert('Type a team first');document.getElementById('liveResult').innerHTML='Searching '+q+'...';window.open('https://www.livescore.com/search/?q='+encodeURIComponent(q),'_blank');}
+function searchHighlights(){var q=document.getElementById('hlSearch').value||'football highlights today';window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+' highlights'),'_blank');}
+</script>
+
+
+<script>
+function showTab(which){
+  var live = document.getElementById('live-section');
+  var codes = document.querySelectorAll('.code-card, .codes-box');
+  // Tafuta container ya codes - kama haipo, ficha kila kitu isipokuwa live
+  if(live){ live.style.display = (which==='live' ? 'block' : 'none'); }
+  // Ficha / onyesha codes - tunatumia body class
+  document.body.setAttribute('data-tab', which);
+  var btnC = document.getElementById('btn-codes');
+  var btnL = document.getElementById('btn-live');
+  if(btnC) btnC.style.background = which==='codes' ? '#ffcc00' : '#333';
+  if(btnC) btnC.style.color = which==='codes' ? '#000' : '#fff';
+  if(btnL) btnL.style.background = which==='live' ? '#ffcc00' : '#333';
+  if(btnL) btnL.style.color = which==='live' ? '#000' : '#fff';
+  // Ficha div za codes kwa kutumia style
+  var allDivs = document.querySelectorAll('div');
+  // Hii inaficha tu kama umeweka class codes-section, usijali kama haifanyi kazi mara moja
+  var cs = document.getElementById('codes-section');
+  if(cs) cs.style.display = which==='codes' ? 'block' : 'none';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+
 </body>
 </html>
