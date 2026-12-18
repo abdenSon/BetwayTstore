@@ -199,7 +199,7 @@ function searchHighlights(){var q=document.getElementById('hlSearch').value||'fo
 </script>
 
 
-<div id="live-section" style="display:none;background:#111;padding:15px;border-radius:12px;margin:20px 0;color:#fff;">
+<div id="live-section" style="display:none;" style="display:none;background:#111;padding:15px;border-radius:12px;margin:20px 0;color:#fff;">
 <h2 style="text-align:center;">⚽ LIVE SCORES</h2>
 <p style="text-align:center;font-size:13px;">Live matches now - goals and minutes</p>
 <input id="teamSearch" placeholder="Search team... e.g Arsenal" style="width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0;color:#000;">
@@ -284,6 +284,49 @@ document.addEventListener('DOMContentLoaded', function(){
   };
   // Anza na Booking Code tu
   window.showTab2('codes');
+});
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var live = document.getElementById('live-section');
+  var codes = document.getElementById('codes-section');
+  if(!codes){
+    // Kama codes haina wrapper, tunatumia body - tutaficha live tu mwanzo
+  }
+  function show(which){
+    if(live) live.style.display = (which==='live' ? 'block' : 'none');
+    // Codes ni kila kitu kingine - tunaficha kwa kuonyesha / kuficha live tu, na kusogeza juu
+    // Kama uko LiveScore, ficha cards za codes kwa kutafuta .code-card au div zenye COPY CODE
+    var cards = document.querySelectorAll('div');
+    // Njia rahisi: kama ni live, ficha section ya codes kwa kutumia codes-section kama ipo, kama haipo ficha Small/Medium/High
+    var headers = Array.from(document.querySelectorAll('_')).filter(e=>['Small','Medium','High'].includes(e.textContent.trim()));
+    headers.forEach(h=>{
+      var sec = h.parentElement;
+      if(sec) sec.style.display = (which==='live' ? 'none' : 'block');
+    });
+    // Ficha pia COPY CODE buttons wakati wa LiveScore
+    document.querySelectorAll('button').forEach(b=>{
+      if(b.textContent.includes('COPY CODE')){
+        var card = b.closest('div');
+        if(card) card.style.display = (which==='live' ? 'none' : 'block');
+      }
+    });
+    if(which==='live' && live) live.scrollIntoView({behavior:'smooth'});
+    else window.scrollTo({top:0, behavior:'smooth'});
+  }
+  // Unganisha vitufe vyako vya zamani - vyote vyenye maandishi Booking Code / LiveScore
+  document.querySelectorAll('button, a').forEach(function(el){
+    var txt = el.textContent.trim();
+    if(txt==='Booking Code'){
+      el.addEventListener('click', function(e){ e.preventDefault(); show('codes'); });
+    }
+    if(txt==='LiveScore'){
+      el.addEventListener('click', function(e){ e.preventDefault(); show('live'); });
+    }
+  });
+  show('codes');
 });
 </script>
 
