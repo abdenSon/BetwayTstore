@@ -178,5 +178,29 @@ render("highList", highCodes);
 <script>document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});b.classList.add('active')})})</script><div style="text-align:center;margin:15px 0;"><a href="https://bauval.org/21/b10391dd6364ad4f4262bcd9c6584950" target="_blank" style="display:block;background:#00c853;color:#fff;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;">💰 GET BONUS & MORE CODES - CLICK HERE</a></div>
 
 <script data-cfasync="false" src="https://bauval.org/14/ff205e4c75511173f11e22da23b3ceae"></script>
+
+<div style="background:#111;padding:15px;border-radius:12px;margin:20px 0;color:#fff;">
+<h2 style="text-align:center;">⚽ LIVE SCORES</h2>
+<p style="text-align:center;font-size:13px;">Live matches now - goals and minutes</p>
+<input id="teamSearch" placeholder="Search team... e.g Arsenal" style="width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0;color:#000;">
+<button onclick="searchTeam()" style="width:100%;padding:12px;background:#ffcc00;border:none;border-radius:8px;font-weight:bold;">SEARCH LIVE SCORE</button>
+<div id="liveResult" style="margin-top:10px;font-size:14px;"></div>
+<div style="margin-top:12px;"><iframe src="https://www.scorebat.com/embed/livescore/" width="100%" height="500" style="border:none;border-radius:10px;background:#fff;"></iframe></div>
+<div style="display:flex;gap:10px;margin-top:12px;">
+<a href="https://www.betway.co.ke/live" target="_blank" style="flex:1;text-align:center;background:#00c853;color:#fff;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none;">▶ WATCH LIVE ON BETWAY</a>
+<a href="https://www.supersport.com/football" target="_blank" style="flex:1;text-align:center;background:#e60000;color:#fff;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none;">▶ WATCH ON SuperSport</a>
+</div>
+</div>
+<div style="background:#111;padding:15px;border-radius:12px;margin:20px 0;color:#fff;">
+<h2 style="text-align:center;">🎬 HIGHLIGHTS</h2>
+<p style="text-align:center;font-size:13px;">Search any team to watch highlights on YouTube</p>
+<input id="hlSearch" placeholder="Search highlights... e.g Man City highlights" style="width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0;color:#000;">
+<button onclick="searchHighlights()" style="width:100%;padding:12px;background:#ff0000;color:#fff;border:none;border-radius:8px;font-weight:bold;">SEARCH HIGHLIGHTS</button>
+</div>
+<script>
+function searchTeam(){var q=document.getElementById('teamSearch').value;if(!q) return alert('Type a team first');document.getElementById('liveResult').innerHTML='Searching '+q+'... Open Live Scores below or tap Watch.';window.open('https://www.livescore.com/search/?q='+encodeURIComponent(q),'_blank');}
+function searchHighlights(){var q=document.getElementById('hlSearch').value||'football highlights today';window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+' highlights'),' _blank'.trim());}
+</script>
+
 </body>
 </html>
