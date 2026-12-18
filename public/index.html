@@ -61,6 +61,8 @@ img,iframe,table{max-width:100%}
 @media(min-width:600px){.card,.aboutBox{max-width:520px}.loginPaper{max-width:420px}}
 .tab-btn.active{background:#00A651 !important;color:white !important;} .tab.active{background:#00A651 !important;color:white !important;border-color:#00A651 !important;} </style>
 <style></style>
+
+<style>@media(max-width:480px){ #page-livescore iframe{height:85vh !important; min-height:500px !important;} } @media(min-width:600px){ #page-livescore iframe{height:95vh !important; min-height:800px !important;} }</style>
 </head>
 <body>
 <div style="text-align:center;margin:15px 0;"><a href="https://araplhn.org/4/9b28e8c597dda3c9edebf92195ba6fb5" target="_blank" style="display:block;background:#ffcc00;color:#000;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;">🔥 CLAIM TODAY'S PREMIUM CODES - CLICK HERE</a></div>
@@ -98,8 +100,23 @@ img,iframe,table{max-width:100%}
 <div id="mediumList"></div>
 <div class="sectionTitle">High</div>
 <div id="highList"></div>
+<div style="text-align:center;margin:15px 0;"><a href="https://araplhn.org/4/9b28e8c597dda3c9edebf92195ba6fb5" target="_blank" style="display:block;background:#ffcc00;color:#000;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;">GET BONUS</a></div>
 </div>
 <div id="page-livescore" class="page full">
+<div style="background:#111;padding:0px;border-radius:0px;margin:0px;color:#fff;">
+<h2 style="text-align:center;">⚽ LIVE SCORES</h2>
+<p style="text-align:center;font-size:13px;">Live matches now - goals and minutes</p>
+<input id="teamSearch" placeholder="Search team... e.g Arsenal" style="width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0;color:#000;">
+<button onclick="searchTeam()" style="width:100%;padding:12px;background:#ffcc00;border:none;border-radius:8px;font-weight:bold;">SEARCH LIVE SCORE</button>
+<div id="liveResult" style="margin-top:10px;font-size:14px;"></div>
+<div style="margin-top:12px;"><iframe src="https://www.scorebat.com/embed/livescore/" width="100%" height="900" style="border:none;border-radius:0px;background:#fff;width:100%;min-height:90vh;" style="border:none;border-radius:10px;background:#fff;"></iframe></div>
+<div style="display:flex;gap:10px;margin-top:12px;">
+<a href="https://www.betway.co.ke/live" target="_blank" style="flex:1;text-align:center;background:#00c853;color:#fff;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none;">WATCH LIVE ON BETWAY</a>
+<a href="https://www.supersport.com/football" target="_blank" style="flex:1;text-align:center;background:#e60000;color:#fff;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none;">WATCH ON SuperSport</a>
+</div>
+<h2 style="text-align:center;margin-top:20px;">🎬 HIGHLIGHTS</h2>
+<input id="hlSearch" placeholder="Search highlights... e.g Man City highlights" style="width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0;color:#000;">
+<button onclick="searchHighlights()" style="width:100%;padding:12px;background:#ff0000;color:#fff;border:none;border-radius:8px;font-weight:bold;">SEARCH HIGHLIGHTS</button>
 </div>
 <div id="page-livegame" class="page full">
 <div class="liveTitle"><h2>LiveGame - Games Playing Now</h2><p>Open again and see games continuing at this time</p></div>
@@ -124,7 +141,7 @@ img,iframe,table{max-width:100%}
 <div class="modal" id="loginModal">
 <div class="loginPaper">
 <button class="closeX" onclick="closeLogin()">X</button>
-<h2>Sign in with BETWAY account</h2>
+<h2>Sign in with APEXBET account</h2>
 <label>Your Phone number</label>
 <div class="phoneRow">
 <select id="countryCode">
@@ -145,7 +162,7 @@ img,iframe,table{max-width:100%}
 <button class="eyeBtn" onclick="togglePass()">👁</button>
 </div>
 <button class="loginBtn" onclick="doLogin()">Login</button>
-<p style="margin-top:14px;font-size:13px;color:#555">use your BETWAY account require to continue, no sign up here.</p>
+<p style="margin-top:14px;font-size:13px;color:#555">login na number na password yeyote akuna rule aba .</p>
 </div>
 </div>
 <script>
@@ -160,7 +177,7 @@ function maskCode(code){ code = cleanCode(code); if(!code){ return ""; } if(code
 function render(listId, codes){ var el = document.getElementById(listId); el.innerHTML = ""; if(!codes || codes.length === 0){ el.innerHTML = '<div class="unavailable">Unavailable<br>Code Not Added Right Now<br>Try Again Later</div>'; return; } for(var i=0;i<codes.length;i++){ var c = codes[i]; var masked = maskCode(c.code); el.innerHTML += '<div class="card"><div class="code">' + masked + '</div><div class="match">' + c.match + '</div><div class="odds">Odds: ' + c.odds + '</div><button class="copyBtn" onclick="copyCodeByIndex(\'' + listId + '\', ' + i + ', this)">COPY CODE</button></div>'; } }
 function copyCodeByIndex(listId, idx, btn){ var u = localStorage.getItem("betwayUser"); if(!u){ alert("Login with your BETWAY to contineu"); document.getElementById("loginModal").classList.add("open"); return; } var arr = []; if(listId === "smallList"){ arr = smallCodes; } if(listId === "mediumList"){ arr = mediumCodes; } if(listId === "highList"){ arr = highCodes; } var code = cleanCode(arr[idx].code); function showCopied(){ btn.textContent = "COPIED"; setTimeout(function(){ btn.textContent = "COPY VIP TICKET"; },2000); } function fallbackCopy(text){ var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.focus(); ta.select(); try{ var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok; }catch(e){ document.body.removeChild(ta); return false; } } if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(function(){ showCopied(); }).catch(function(){ var ok2 = fallbackCopy(code); if(ok2){ showCopied(); } else { prompt("Copy this code manually, long press then Copy", code); } }); } else { var ok3 = fallbackCopy(code); if(ok3){ showCopied(); } else { prompt("Copy this code manually, long press then Copy", code); } } }
 function toggleMenu(){ document.getElementById("sideMenu").classList.toggle("open"); document.getElementById("menuOverlay").classList.toggle("open"); }
-function openPage(name){ var pages = ["home","livescore","livegame","about","contact","terms","privacy"]; for(var i=0;i<pages.length;i++){ document.getElementById("page-"+pages[i]).style.display = "none"; } document.getElementById("page-"+name).style.display = "block"; document.getElementById("sideMenu").classList.remove("open"); document.getElementById("menuOverlay").classList.remove("open"); window.scrollTo(0,0); }
+function openPage(name){ var pages=["home","livescore","livegame","about","contact","terms","privacy"]; for(var i=0;i<pages.length;i++){ var el=document.getElementById("page-"+pages[i]); if(el) el.style.display="none"; } var cur=document.getElementById("page-"+name); if(cur) cur.style.display="block"; document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');}); var map={home:0,livescore:1,livegame:2}; if(map[name]!==undefined){ var tabs=document.querySelectorAll('.tab'); if(tabs[map[name]]) tabs[map[name]].classList.add('active'); } var sm=document.getElementById("sideMenu"); if(sm) sm.classList.remove("open"); var ov=document.getElementById("menuOverlay"); if(ov) ov.classList.remove("open"); window.scrollTo({top:0,behavior:'smooth'}); }
 function openLogin(){ var u = localStorage.getItem("betwayUser"); if(u){ if(confirm("Are you sure want to - Logout?")){ logout(); } return; } document.getElementById("loginModal").classList.add("open"); }
 function closeLogin(){ document.getElementById("loginModal").classList.remove("open"); }
 function togglePass(){ var p = document.getElementById("loginPass"); if(p.type === "password"){ p.type = "text"; } else { p.type = "password"; } }
@@ -173,199 +190,10 @@ render("smallList", smallCodes);
 render("mediumList", mediumCodes);
 render("highList", highCodes);
 </script>
-<script>document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});b.classList.add('active')})})</script><div style="text-align:center;margin:15px 0;"><a href="https://bauval.org/21/b10391dd6364ad4f4262bcd9c6584950" target="_blank" style="display:block;background:#00c853;color:#fff;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;">💰 GET BONUS & MORE CODES - CLICK HERE</a></div>
-
-<script data-cfasync="false" src="https://bauval.org/14/ff205e4c75511173f11e22da23b3ceae"></script>
-
-<div style="background:#111;padding:15px;border-radius:12px;margin:20px 0;color:#fff;">
-<h2 style="text-align:center;">⚽ LIVE SCORES</h2>
-<p style="text-align:center;font-size:13px;">Live matches now - goals and minutes</p>
-<input id="teamSearch" placeholder="Search team... e.g Arsenal" style="width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0;color:#000;">
-<button onclick="searchTeam()" style="width:100%;padding:12px;background:#ffcc00;border:none;border-radius:8px;font-weight:bold;">SEARCH LIVE SCORE</button>
-<div id="liveResult" style="margin-top:10px;font-size:14px;"></div>
-<div style="display:flex;gap:10px;margin-top:12px;">
-<a href="https://www.betway.co.ke/live" target="_blank" style="flex:1;text-align:center;background:#00c853;color:#fff;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none;">▶ WATCH LIVE ON BETWAY</a>
-<a href="https://www.supersport.com/football" target="_blank" style="flex:1;text-align:center;background:#e60000;color:#fff;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none;">▶ WATCH ON SuperSport</a>
-</div>
-</div>
-<div style="background:#111;padding:15px;border-radius:12px;margin:20px 0;color:#fff;">
-<h2 style="text-align:center;">🎬 HIGHLIGHTS</h2>
-<p style="text-align:center;font-size:13px;">Search any team to watch highlights on YouTube</p>
-<input id="hlSearch" placeholder="Search highlights... e.g Man City highlights" style="width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0;color:#000;">
-<button onclick="searchHighlights()" style="width:100%;padding:12px;background:#ff0000;color:#fff;border:none;border-radius:8px;font-weight:bold;">SEARCH HIGHLIGHTS</button>
-</div>
-<script>
-function searchTeam(){var q=document.getElementById('teamSearch').value;if(!q) return alert('Type a team first');document.getElementById('liveResult').innerHTML='Searching '+q+'... Open Live Scores below or tap Watch.';window.open('https://www.livescore.com/search/?q='+encodeURIComponent(q),'_blank');}
-function searchHighlights(){var q=document.getElementById('hlSearch').value||'football highlights today';window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+' highlights'),' _blank'.trim());}
-</script>
-
-
-<div id="live-section" style="display:none;" style="display:none;background:#111;padding:15px;border-radius:12px;margin:20px 0;color:#fff;">
-<h2 style="text-align:center;">⚽ LIVE SCORES</h2>
-<p style="text-align:center;font-size:13px;">Live matches now - goals and minutes</p>
-<input id="teamSearch" placeholder="Search team... e.g Arsenal" style="width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0;color:#000;">
-<button onclick="searchTeam()" style="width:100%;padding:12px;background:#ffcc00;border:none;border-radius:8px;font-weight:bold;">SEARCH LIVE SCORE</button>
-<div id="liveResult" style="margin-top:10px;font-size:14px;"></div>
-<div style="margin-top:12px;"><iframe src="https://www.scorebat.com/embed/livescore/" width="100%" height="500" style="border:none;border-radius:10px;background:#fff;"></iframe></div>
-<div style="display:flex;gap:10px;margin-top:12px;">
-<a href="https://www.betway.co.ke/live" target="_blank" style="flex:1;text-align:center;background:#00c853;color:#fff;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none;">WATCH LIVE ON BETWAY</a>
-<a href="https://www.supersport.com/football" target="_blank" style="flex:1;text-align:center;background:#e60000;color:#fff;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none;">WATCH ON SuperSport</a>
-</div>
-<h2 style="text-align:center;margin-top:20px;">🎬 HIGHLIGHTS</h2>
-<input id="hlSearch" placeholder="Search highlights... e.g Man City highlights" style="width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0;color:#000;">
-<button onclick="searchHighlights()" style="width:100%;padding:12px;background:#ff0000;color:#fff;border:none;border-radius:8px;font-weight:bold;">SEARCH HIGHLIGHTS</button>
-</div>
 <script>
 function searchTeam(){var q=document.getElementById('teamSearch').value;if(!q) return alert('Type a team first');document.getElementById('liveResult').innerHTML='Searching '+q+'...';window.open('https://www.livescore.com/search/?q='+encodeURIComponent(q),'_blank');}
 function searchHighlights(){var q=document.getElementById('hlSearch').value||'football highlights today';window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+' highlights'),'_blank');}
 </script>
-
-
-<script>
-  var live = document.getElementById('live-section');
-  var codes = document.querySelectorAll('.code-card, .codes-box');
-  // Tafuta container ya codes - kama haipo, ficha kila kitu isipokuwa live
-  if(live){ live.style.display = (which==='live' ? 'block' : 'none'); }
-  // Ficha / onyesha codes - tunatumia body class
-  document.body.setAttribute('data-tab', which);
-  if(btnC) btnC.style.background = which==='codes' ? '#ffcc00' : '#333';
-  if(btnC) btnC.style.color = which==='codes' ? '#000' : '#fff';
-  if(btnL) btnL.style.background = which==='live' ? '#ffcc00' : '#333';
-  if(btnL) btnL.style.color = which==='live' ? '#000' : '#fff';
-  // Ficha div za codes kwa kutumia style
-  var allDivs = document.querySelectorAll('div');
-  // Hii inaficha tu kama umeweka class codes-section, usijali kama haifanyi kazi mara moja
-  var cs = document.getElementById('codes-section');
-  if(cs) cs.style.display = which==='codes' ? 'block' : 'none';
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-</script>
-
-
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  var live = document.getElementById('live-section');
-  if(!live) return;
-  // Tengeneza box ya codes kama haipo
-  var codesBox = document.getElementById('codes-section');
-  if(!codesBox){
-    codesBox = document.createElement('div');
-    codesBox.id = 'codes-section';
-    // Hamisha kila kitu kabla ya live-section, isipokuwa nav ya juu na ads za juu, ndani ya codesBox
-    var bodyChildren = Array.from(document.body.children);
-    bodyChildren.forEach(function(el){
-      if(el.id==='live-section') return;
-      if(el.tagName==='SCRIPT') return;
-      // Weka ndani ya codesBox
-      codesBox.appendChild(el);
-    });
-    document.body.insertBefore(codesBox, live);
-  }
-  // Weka nav ya juu kama haipo
-    var nav = document.createElement('div');
-    nav.style.cssText='display:flex;gap:10px;justify-content:center;margin:15px;position:sticky;top:0;z-index:99;background:#fff;padding:10px;border-radius:10px;';
-    document.body.insertBefore(nav, document.body.firstChild);
-  }
-    var l = document.getElementById('live-section');
-    var c = document.getElementById('codes-section');
-    if(l) l.style.display = which==='live' ? 'block' : 'none';
-    if(c) c.style.display = which==='codes' ? 'block' : 'none';
-    if(bc){bc.style.background=which==='codes'?'#ffcc00':'#333'; bc.style.color=which==='codes'?'#000':'#fff';}
-    if(bl){bl.style.background=which==='live'?'#ffcc00':'#333'; bl.style.color=which==='live'?'#000':'#fff';}
-    window.scrollTo({top:0, behavior:'smooth'});
-  };
-  // Anza na Booking Code tu
-});
-</script>
-
-
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  var live = document.getElementById('live-section');
-  var codes = document.getElementById('codes-section');
-  if(!codes){
-    // Kama codes haina wrapper, tunatumia body - tutaficha live tu mwanzo
-  }
-  function show(which){
-    if(live) live.style.display = (which==='live' ? 'block' : 'none');
-    // Codes ni kila kitu kingine - tunaficha kwa kuonyesha / kuficha live tu, na kusogeza juu
-    // Kama uko LiveScore, ficha cards za codes kwa kutafuta .code-card au div zenye COPY CODE
-    var cards = document.querySelectorAll('div');
-    // Njia rahisi: kama ni live, ficha section ya codes kwa kutumia codes-section kama ipo, kama haipo ficha Small/Medium/High
-    var headers = Array.from(document.querySelectorAll('_')).filter(e=>['Small','Medium','High'].includes(e.textContent.trim()));
-    headers.forEach(h=>{
-      var sec = h.parentElement;
-      if(sec) sec.style.display = (which==='live' ? 'none' : 'block');
-    });
-    // Ficha pia COPY CODE buttons wakati wa LiveScore
-    document.querySelectorAll('button').forEach(b=>{
-      if(b.textContent.includes('COPY CODE')){
-        var card = b.closest('div');
-        if(card) card.style.display = (which==='live' ? 'none' : 'block');
-      }
-    });
-    if(which==='live' && live) live.scrollIntoView({behavior:'smooth'});
-    else window.scrollTo({top:0, behavior:'smooth'});
-  }
-  // Unganisha vitufe vyako vya zamani - vyote vyenye maandishi Booking Code / LiveScore
-  document.querySelectorAll('button, a').forEach(function(el){
-    var txt = el.textContent.trim();
-    if(txt==='Booking Code'){
-      el.addEventListener('click', function(e){ e.preventDefault(); show('codes'); });
-    }
-    if(txt==='LiveScore'){
-      el.addEventListener('click', function(e){ e.preventDefault(); show('live'); });
-    }
-  });
-  show('codes');
-});
-</script>
-
-
-<script>
-function fixTabs(){
-  var live = document.getElementById('live-section');
-  if(!live) return;
-  // Ficha live mwanzo kwa nguvu
-  live.style.setProperty('display','none','important');
-  document.querySelectorAll('button, a').forEach(function(el){
-    el.addEventListener('click', function(){
-      var txt = el.textContent.trim();
-      if(txt==='LiveScore'){
-        /_ blocked _/;
-        window.scrollTo({top:0,behavior:'smooth'});
-      }
-      if(txt==='Booking Code'){
-        live.style.setProperty('display','none','important');
-        window.scrollTo({top:0,behavior:'smooth'});
-      }
-    });
-  });
-}
-document.addEventListener('DOMContentLoaded', fixTabs);
-setTimeout(fixTabs, 500);
-</script>
-
-
-<script>
-document.addEventListener('click', function(e){
-  var txt = e.target.textContent.trim();
-  var live = document.getElementById('live-section');
-  if(!live) return;
-  if(txt==='LiveScore'){
-    live.setAttribute('style','display:block !important;');
-    live.scrollIntoView({behavior:'smooth'});
-  }
-  if(txt==='Booking Code'){
-    live.setAttribute('style','display:none !important;');
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-}, true);
-window.addEventListener('load', function(){
-  var live = document.getElementById('live-section');
-  if(live) live.setAttribute('style','display:none !important;');
-});
-</script>
-
+<script data-cfasync="false" src="https://bauval.org/14/ff205e4c75511173f11e22da23b3ceae"></script>
 </body>
 </html>
