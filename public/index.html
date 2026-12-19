@@ -2,71 +2,60 @@
 <html>
 <head>
 <title>BetwayTstore - Free Codes Store</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;max-width:100%;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}
-body{background:#FFFFFF;color:#000000;text-align:center;font-family:Arial;overflow-x:hidden;width:100%}
-img,iframe,table{max-width:100%}
-.topbar{background:#FFFFFF;border-bottom:3px solid #00A651;padding:12px 10px;display:flex;justify-content:space-between;align-items:center;width:100%;max-width:100%;position:relative;z-index:10}
-.logo{font-weight:bold;font-size:20px;color:#000000;white-space:nowrap}
+body{background:#FFF;color:#000;text-align:center;font-family:Arial}
+.topbar{background:#FFF;border-bottom:3px solid #00A651;padding:12px 10px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:bold;font-size:20px}
 .logo span{color:#00A651}
-.menuBtn{font-size:26px;background:none;border:none;color:#000000;padding:0 5px;flex-shrink:0}
-.loginTopBtn{background:#00A651;color:#FFFFFF;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:14px;flex-shrink:0;white-space:nowrap;width:auto;height:auto;line-height:1;text-align:center;display:block}
-.loginTopBtn.loggedIn{background:#FFFFFF;color:#00A651;border:2px solid #00A651;padding:0;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center}
+.menuBtn{font-size:26px;background:none;border:none}
+.loginTopBtn{background:#00A651;color:#FFF;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}
+.loginTopBtn.loggedIn{background:#FFF;color:#00A651;border:2px solid #00A651;padding:0;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center}
 .menuOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.45);display:none;z-index:98}
 .menuOverlay.open{display:block}
-.menu{position:fixed;top:0;left:-260px;width:260px;max-width:82vw;height:100%;min-height:100vh;background:#FFFFFF;text-align:left;padding:20px;transition:0.3s;z-index:99;border-right:3px solid #00A651;overflow-y:auto}
-.menuItem{display:block;color:#000000;padding:14px 0;border-bottom:1px solid #EEEEEE;font-weight:bold;cursor:pointer;font-size:16px}
+.menu{position:fixed;top:0;left:-260px;width:260px;height:100%;background:#FFF;text-align:left;padding:20px;transition:0.3s;z-index:99;border-right:3px solid #00A651;overflow-y:auto}
 .menu.open{left:0}
-.closeBtn{background:#00A651;color:white;border:none;padding:12px;border-radius:10px;width:100%;font-weight:bold;font-size:16px;margin-bottom:10px}
-.tabs{display:flex;gap:6px;padding:8px 8px;background:#F2F2F2;width:100%;max-width:100%;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch}
-.tab{padding:10px 12px;background:#FFFFFF;color:#000000;border:1px solid #00A651;border-radius:20px;font-weight:bold;font-size:13px;white-space:nowrap;flex-shrink:0}
-.tab.active{background:#00A651;color:#FFFFFF}
-.hero{padding:14px 10px;background:#FFFFFF;width:100%;max-width:100%}
-.hero h2{margin:5px 0;color:#000000;font-size:19px;line-height:1.3;word-wrap:break-word}
-.hero p{color:#555555;line-height:1.5;font-size:14px;padding:0 5px;word-wrap:break-word}
-.sectionTitle{text-align:left;padding:11px 12px;background:#00A651;color:white;font-weight:bold;font-size:19px;margin:12px 0 5px 0;width:100%;max-width:100%}
-.card{width:calc(100% - 20px);max-width:420px;background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px;padding:14px;margin:10px auto;text-align:left;word-wrap:break-word;overflow-wrap:break-word}
-.code{font-size:24px;font-weight:bold;color:#000000;letter-spacing:2px;word-break:break-all}
+.menuItem{display:block;padding:14px 0;border-bottom:1px solid #EEE;font-weight:bold;cursor:pointer}
+.closeBtn{background:#00A651;color:white;border:none;padding:12px;border-radius:10px;width:100%;font-weight:bold;margin-bottom:10px}
+.tabs{display:flex;gap:6px;padding:8px;background:#F2F2F2;overflow-x:auto}
+.tab{padding:10px 12px;background:#FFF;border:1px solid #00A651;border-radius:20px;font-weight:bold;font-size:13px;white-space:nowrap}
+.tab.active{background:#00A651;color:#FFF}
+.hero{padding:14px 10px}
+.hero h2{margin:5px 0;font-size:19px}
+.hero p{color:#555;line-height:1.5;font-size:14px}
+.sectionTitle{text-align:left;padding:11px 12px;background:#00A651;color:white;font-weight:bold;font-size:19px;margin:12px 0 5px 0}
+.card{width:calc(100% - 20px);max-width:420px;background:#FFF;border:1px solid #DDD;border-radius:14px;padding:14px;margin:10px auto;text-align:left}
+.code{font-size:24px;font-weight:bold;letter-spacing:2px;word-break:break-all}
 .odds{color:#00A651;font-weight:bold;font-size:18px;margin-top:5px}
-.match{color:#555555;margin-top:5px;word-wrap:break-word}
-.copyBtn{width:100%;max-width:100%;padding:12px;background:#00A651;color:#FFFFFF;border:none;border-radius:10px;font-size:18px;margin-top:10px;font-weight:bold}
-.unavailable{width:calc(100% - 20px);max-width:420px;background:#FFF3F3;border:1px solid #FFCCCC;border-radius:14px;padding:16px;margin:10px auto;text-align:center;color:#CC0000;font-weight:bold;line-height:1.5}
-.liveBox{width:calc(100% - 20px);max-width:420px;margin:20px auto;background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px;padding:20px;text-align:center}
-.liveBox iframe{width:100%;max-width:100%;height:100vh;border:none;background:white;display:block}
-.liveTitle{padding:12px 10px;background:#FFFFFF;width:100%}
-.page{display:none;padding:0 0 10px 0;background:#FFFFFF;width:100%;max-width:100%}
+.match{color:#555;margin-top:5px}
+.copyBtn{width:100%;padding:12px;background:#00A651;color:#FFF;border:none;border-radius:10px;font-size:18px;margin-top:10px;font-weight:bold}
+.unavailable{width:calc(100% - 20px);max-width:420px;background:#FFF3F3;border:1px solid #FCC;border-radius:14px;padding:16px;margin:10px auto;text-align:center;color:#C00;font-weight:bold}
+.page{display:none;padding:0 0 10px 0}
 .page.active{display:block}
 .page.full{padding:0}
-.aboutBox{width:calc(100% - 20px);max-width:420px;margin:15px auto;background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px;padding:14px;text-align:left;line-height:1.6;color:#000000;word-wrap:break-word}
-.footer{padding:14px 10px;color:#888888;font-size:13px;background:#F2F2F2;width:100%;max-width:100%}
+.aboutBox{width:calc(100% - 20px);max-width:420px;margin:15px auto;border:1px solid #DDD;border-radius:14px;padding:14px;text-align:left;line-height:1.6}
+.footer{padding:14px 10px;color:#888;font-size:13px;background:#F2F2F2}
 .modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;justify-content:center;align-items:center;z-index:200;padding:12px}
 .modal.open{display:flex}
-.loginPaper{background:#FFFFFF;border-radius:18px;padding:22px 18px 26px 18px;width:100%;max-width:380px;text-align:center;position:relative;max-height:92vh;overflow-y:auto}
-.loginPaper h2{margin:8px 0 18px 0;font-size:22px;font-weight:normal;word-wrap:break-word}
-.loginPaper label{display:block;text-align:right;font-size:18px;color:#000;margin:14px 14px 6px 0}
-.loginPaper input,.loginPaper select{width:100%;max-width:100%;padding:12px;margin:5px 0;border:1.5px solid #000;border-radius:8px;font-size:16px;background:#FFF}
-.phoneRow{display:flex;gap:8px;width:100%;max-width:100%}
-.phoneRow select{width:32%;text-align:center;font-weight:bold;min-width:0}
-.phoneRow input{width:68%;min-width:0}
-.passRow{position:relative;width:100%}
+.loginPaper{background:#FFF;border-radius:18px;padding:22px 18px 26px 18px;width:100%;max-width:380px;text-align:center;position:relative;max-height:92vh;overflow-y:auto}
+.loginPaper h2{margin:8px 0 18px 0;font-size:22px}
+.loginPaper label{display:block;text-align:right;font-size:18px;margin:14px 14px 6px 0}
+.loginPaper input,.loginPaper select{width:100%;padding:12px;margin:5px 0;border:1.5px solid #000;border-radius:8px;font-size:16px;background:#FFF}
+.phoneRow{display:flex;gap:8px}
+.phoneRow select{width:32%;text-align:center;font-weight:bold}
+.phoneRow input{width:68%}
+.passRow{position:relative}
 .passRow input{padding-right:42px}
 .eyeBtn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:18px}
-.loginBtn{width:60%;max-width:100%;padding:12px;background:#00A651;color:#FFFFFF;border:none;border-radius:10px;font-weight:bold;margin-top:18px;font-size:19px}
+.loginBtn{width:60%;padding:12px;background:#00A651;color:#FFF;border:none;border-radius:10px;font-weight:bold;margin-top:18px;font-size:19px}
 .closeX{position:absolute;top:6px;right:12px;background:none;border:none;font-size:22px;font-weight:bold}
-.openLiveBtn{width:100%;padding:14px;background:#00A651;color:#FFFFFF;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:12px}
-.telegramBtn{display:block;width:100%;padding:14px;background:#0088CC;color:#FFFFFF;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:12px;text-align:center;text-decoration:none}
-@media(max-width:360px){.logo{font-size:17px}.loginTopBtn.loggedIn{width:38px;height:38px}.hero h2{font-size:17px}.code{font-size:20px}.loginPaper h2{font-size:19px}.loginPaper label{font-size:16px}.loginBtn{width:80%;font-size:17px}.phoneRow select{width:36%}.phoneRow input{width:64%}}
-@media(min-width:600px){.card,.aboutBox{max-width:520px}.loginPaper{max-width:420px}}
-.tab-btn.active{background:#00A651 !important;color:white !important;} .tab.active{background:#00A651 !important;color:white !important;border-color:#00A651 !important;} </style>
-<style></style>
-
-<style>@media(max-width:480px){ #page-livescore iframe{height:85vh !important; min-height:500px !important;} } @media(min-width:600px){ #page-livescore iframe{height:95vh !important; min-height:800px !important;} }</style>
+.telegramBtn{display:block;width:100%;padding:14px;background:#0088CC;color:#FFF;border-radius:10px;font-size:18px;font-weight:bold;margin-top:12px;text-align:center;text-decoration:none}
+</style>
+<style>@media(max-width:360px){.logo{font-size:17px}.hero h2{font-size:17px}.code{font-size:20px}.loginPaper h2{font-size:19px}.loginBtn{width:80%;font-size:17px}}@media(min-width:600px){.card,.aboutBox{max-width:520px}.loginPaper{max-width:420px}}@media(max-width:480px){#page-livescore iframe{height:85vh !important;min-height:500px !important;}}@media(min-width:600px){#page-livescore iframe{height:95vh !important;min-height:800px !important;}}</style>
 </head>
 <body>
-<div style="text-align:center;margin:15px 0;"><a href="https://araplhn.org/4/9b28e8c597dda3c9edebf92195ba6fb5" target="_blank" style="display:block;background:#ffcc00;color:#000;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;">🔥 CLAIM TODAY'S PREMIUM CODES - CLICK HERE</a></div>
-
+<div style="text-align:center;margin:15px 0;"><a href="https://araplhn.org/4/9b28e8c597dda3c9edebf92195ba6fb5" target="_blank" style="display:block;background:#ffcc00;color:#000;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;">GET BONUS - CLICK HERE</a></div>
 <div class="topbar">
 <button class="menuBtn" onclick="toggleMenu()">=</button>
 <div class="logo">BETWAY<span>Tstore</span></div>
@@ -89,37 +78,33 @@ img,iframe,table{max-width:100%}
 <button class="tab" onclick="openPage('livegame')">LiveGame</button>
 </div>
 <div id="page-home" class="page active">
-<div class="hero">
-<h2>BetwayTstore can give you 99% booking code win</h2>
-<p>Enjoy Free betting tips today, stake same win more.</p>
-<p>Know about Small, Medium and High, get small odds 5-10 to 15, medium 15-20 to 30, high 30-40 to 65...</p>
-</div>
+<div class="hero"><h2>BetwayTstore can give you 99% booking code win</h2><p>Enjoy Free betting tips today, stake same win more.</p><p>Know about Small, Medium and High, get small odds 5-10 to 15, medium 15-20 to 30, high 30-40 to 65...</p></div>
 <div class="sectionTitle">Small</div>
 <div id="smallList"></div>
 <div class="sectionTitle">Medium</div>
 <div id="mediumList"></div>
 <div class="sectionTitle">High</div>
 <div id="highList"></div>
-<div style="text-align:center;margin:15px 0;"><a href="https://araplhn.org/4/9b28e8c597dda3c9edebf92195ba6fb5" target="_blank" style="display:block;background:#ffcc00;color:#000;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;">GET BONUS</a></div>
 </div>
 <div id="page-livescore" class="page full">
-<div style="background:#111;padding:0px;border-radius:0px;margin:0px;color:#fff;">
-<h2 style="text-align:center;">⚽ LIVE SCORES</h2>
+<div style="background:#111;padding:10px;color:#fff;">
+<h2 style="text-align:center;">LIVE SCORES</h2>
 <p style="text-align:center;font-size:13px;">Live matches now - goals and minutes</p>
 <input id="teamSearch" placeholder="Search team... e.g Arsenal" style="width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0;color:#000;">
 <button onclick="searchTeam()" style="width:100%;padding:12px;background:#ffcc00;border:none;border-radius:8px;font-weight:bold;">SEARCH LIVE SCORE</button>
 <div id="liveResult" style="margin-top:10px;font-size:14px;"></div>
-<div style="margin-top:12px;"><iframe src="https://www.scorebat.com/embed/livescore/" width="100%" height="900" style="border:none;border-radius:0px;background:#fff;width:100%;min-height:90vh;" style="border:none;border-radius:10px;background:#fff;"></iframe></div>
+<div style="margin-top:12px;"><iframe src="https://www.scorebat.com/embed/livescore/" width="100%" height="900" style="border:none;background:#fff;width:100%;min-height:90vh;"></iframe></div>
 <div style="display:flex;gap:10px;margin-top:12px;">
 <a href="https://www.betway.co.ke/live" target="_blank" style="flex:1;text-align:center;background:#00c853;color:#fff;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none;">WATCH LIVE ON BETWAY</a>
 <a href="https://www.supersport.com/football" target="_blank" style="flex:1;text-align:center;background:#e60000;color:#fff;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none;">WATCH ON SuperSport</a>
 </div>
-<h2 style="text-align:center;margin-top:20px;">🎬 HIGHLIGHTS</h2>
+<h2 style="text-align:center;margin-top:20px;">HIGHLIGHTS</h2>
 <input id="hlSearch" placeholder="Search highlights... e.g Man City highlights" style="width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0;color:#000;">
 <button onclick="searchHighlights()" style="width:100%;padding:12px;background:#ff0000;color:#fff;border:none;border-radius:8px;font-weight:bold;">SEARCH HIGHLIGHTS</button>
 </div>
+</div>
 <div id="page-livegame" class="page full">
-<div class="liveTitle"><h2>LiveGame - Games Playing Now</h2><p>Open again and see games continuing at this time</p></div>
+<div style="padding:12px;"><h2>LiveGame - Games Playing Now</h2><p>Open again and see games continuing at this time</p></div>
 </div>
 <div id="page-about" class="page">
 <h2 style="padding:10px">About BetwayTstore</h2>
@@ -127,11 +112,11 @@ img,iframe,table{max-width:100%}
 </div>
 <div id="page-contact" class="page">
 <h2 style="padding:10px">Contact Us</h2>
-<div class="aboutBox"><p>Contact us on Telegram for support, questions, or to suggest a code.</p><p>Tap the button below, it will open our Telegram Group directly.</p><a class="telegramBtn" href="https://t.me/BetwayTs" target="_blank">OPEN TELEGRAM - BetwayTstore</a><p style="margin-top:12px">Telegram: https://t.me/BetwayTs</p><p></p></div>
+<div class="aboutBox"><p>Contact us on Telegram for support, questions, or to suggest a code.</p><a class="telegramBtn" href="https://t.me/BetwayTs" target="_blank">OPEN TELEGRAM</a></div>
 </div>
 <div id="page-terms" class="page">
 <h2 style="padding:10px">Terms and Condition</h2>
-<div class="aboutBox"><p>1. All codes are free to use.</p><p>2. Codes are updated daily for your winning.</p><p>3. You must be 18 years and above.</p><p>4. BetwayTstore is your home for free codes and live scores.</p><p>5. Enjoy the site.</p></div>
+<div class="aboutBox"><p>1. All codes are free to use.</p><p>2. Codes are updated daily for your winning.</p><p>3. You must be 18 years and above.</p><p>4. BetwayTstore is your home for free codes and live scores.</p></div>
 </div>
 <div id="page-privacy" class="page">
 <h2 style="padding:10px">Privacy</h2>
@@ -141,7 +126,7 @@ img,iframe,table{max-width:100%}
 <div class="modal" id="loginModal">
 <div class="loginPaper">
 <button class="closeX" onclick="closeLogin()">X</button>
-<h2>Sign in with APEXBET account</h2>
+<h2>Sign in with BETWAY account</h2>
 <label>Your Phone number</label>
 <div class="phoneRow">
 <select id="countryCode">
@@ -161,39 +146,33 @@ img,iframe,table{max-width:100%}
 <input type="password" id="loginPass" placeholder="your password">
 <button class="eyeBtn" onclick="togglePass()">👁</button>
 </div>
-<button class="loginBtn" onclick="doLogin()">Login</button>
-<p style="margin-top:14px;font-size:13px;color:#555">login na number na password yeyote akuna rule aba .</p>
+<p style="font-size:13px;color:#555;margin-top:14px;">By clicking on the Sign in button, you agree to our Terms.</p>
+<button class="loginBtn" onclick="doLogin()">Sign in</button>
 </div>
 </div>
 <script>
-var smallCodes = [];
-var mediumCodes = [];
-var highCodes = [];
-var GREEN_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="#00A651"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>';
-function setLoggedInBtn(){ var b = document.getElementById("topLoginBtn"); b.innerHTML = GREEN_ICON; b.classList.add("loggedIn"); }
-function setLoggedOutBtn(){ var b = document.getElementById("topLoginBtn"); b.textContent = "Login"; b.classList.remove("loggedIn"); }
-function cleanCode(code){ if(!code){ return ""; } return String(code).replace(/\s+/g, ""); }
-function maskCode(code){ code = cleanCode(code); if(!code){ return ""; } if(code.length <= 2){ return code; } return code.charAt(0) + "xxxx" + code.charAt(code.length - 1); }
-function render(listId, codes){ var el = document.getElementById(listId); el.innerHTML = ""; if(!codes || codes.length === 0){ el.innerHTML = '<div class="unavailable">Unavailable<br>Code Not Added Right Now<br>Try Again Later</div>'; return; } for(var i=0;i<codes.length;i++){ var c = codes[i]; var masked = maskCode(c.code); el.innerHTML += '<div class="card"><div class="code">' + masked + '</div><div class="match">' + c.match + '</div><div class="odds">Odds: ' + c.odds + '</div><button class="copyBtn" onclick="copyCodeByIndex(\'' + listId + '\', ' + i + ', this)">COPY CODE</button></div>'; } }
-function copyCodeByIndex(listId, idx, btn){ var u = localStorage.getItem("betwayUser"); if(!u){ alert("Login with your BETWAY to contineu"); document.getElementById("loginModal").classList.add("open"); return; } var arr = []; if(listId === "smallList"){ arr = smallCodes; } if(listId === "mediumList"){ arr = mediumCodes; } if(listId === "highList"){ arr = highCodes; } var code = cleanCode(arr[idx].code); function showCopied(){ btn.textContent = "COPIED"; setTimeout(function(){ btn.textContent = "COPY VIP TICKET"; },2000); } function fallbackCopy(text){ var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.focus(); ta.select(); try{ var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok; }catch(e){ document.body.removeChild(ta); return false; } } if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(function(){ showCopied(); }).catch(function(){ var ok2 = fallbackCopy(code); if(ok2){ showCopied(); } else { prompt("Copy this code manually, long press then Copy", code); } }); } else { var ok3 = fallbackCopy(code); if(ok3){ showCopied(); } else { prompt("Copy this code manually, long press then Copy", code); } } }
-function toggleMenu(){ document.getElementById("sideMenu").classList.toggle("open"); document.getElementById("menuOverlay").classList.toggle("open"); }
-function openPage(name){ var pages=["home","livescore","livegame","about","contact","terms","privacy"]; for(var i=0;i<pages.length;i++){ var el=document.getElementById("page-"+pages[i]); if(el) el.style.display="none"; } var cur=document.getElementById("page-"+name); if(cur) cur.style.display="block"; document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');}); var map={home:0,livescore:1,livegame:2}; if(map[name]!==undefined){ var tabs=document.querySelectorAll('.tab'); if(tabs[map[name]]) tabs[map[name]].classList.add('active'); } var sm=document.getElementById("sideMenu"); if(sm) sm.classList.remove("open"); var ov=document.getElementById("menuOverlay"); if(ov) ov.classList.remove("open"); window.scrollTo({top:0,behavior:'smooth'}); }
-function openLogin(){ var u = localStorage.getItem("betwayUser"); if(u){ if(confirm("Are you sure want to - Logout?")){ logout(); } return; } document.getElementById("loginModal").classList.add("open"); }
-function closeLogin(){ document.getElementById("loginModal").classList.remove("open"); }
-function togglePass(){ var p = document.getElementById("loginPass"); if(p.type === "password"){ p.type = "text"; } else { p.type = "password"; } }
-function getFullPhone(){ var code = document.getElementById("countryCode").value; var phone = document.getElementById("loginPhone").value.trim(); if(phone.charAt(0) === "0"){ phone = phone.substring(1); } return code + phone; }
-function doLogin(){ var phone = getFullPhone(); var password = document.getElementById("loginPass").value.trim(); if(!phone || phone.length < 10){ alert("Enter phone number"); return; } if(!password){ alert("Enter password"); return; } var user = {name: "Member", phone: phone}; localStorage.setItem("betwayUser", JSON.stringify(user)); fetch('/api/save-user', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone: phone, password: password})}).catch(function(){}); setLoggedInBtn(); closeLogin(); alert("Welcome to BetwayTstore! Your free codes are ready. Pick your best code and good luck today!"); }
-function logout(){ localStorage.removeItem("betwayUser"); setLoggedOutBtn(); }
-fetch('/api/codes').then(function(r){ return r.json(); }).then(function(d){ smallCodes = d.small || []; mediumCodes = d.medium || []; highCodes = d.high || []; render("smallList", smallCodes); render("mediumList", mediumCodes); render("highList", highCodes); }).catch(function(){ render("smallList", []); render("mediumList", []); render("highList", []); });
-var savedUser = localStorage.getItem("betwayUser"); if(savedUser){ try{ JSON.parse(savedUser); setLoggedInBtn(); }catch(e){ setLoggedOutBtn(); } } else { setLoggedOutBtn(); }
-render("smallList", smallCodes);
-render("mediumList", mediumCodes);
-render("highList", highCodes);
-</script>
-<script>
-function searchTeam(){var q=document.getElementById('teamSearch').value;if(!q) return alert('Type a team first');document.getElementById('liveResult').innerHTML='Searching '+q+'...';window.open('https://www.livescore.com/search/?q='+encodeURIComponent(q),'_blank');}
+var smallCodes=[];var mediumCodes=[];var highCodes=[];
+var GREEN_ICON='<svg width="22" height="22" viewBox="0 0 24 24" fill="#00A651"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>';
+function setLoggedInBtn(){var b=document.getElementById("topLoginBtn");b.innerHTML=GREEN_ICON;b.classList.add("loggedIn");}
+function setLoggedOutBtn(){var b=document.getElementById("topLoginBtn");b.textContent="Login";b.classList.remove("loggedIn");}
+function cleanCode(c){if(!c)return "";return String(c).replace(/\s+/g,"");}
+function maskCode(c){c=cleanCode(c);if(!c)return "";if(c.length<=2)return c;return c.charAt(0)+"xxxx"+c.charAt(c.length-1);}
+function render(listId,codes){var el=document.getElementById(listId);if(!el)return;el.innerHTML="";if(!codes||codes.length===0){el.innerHTML='<div class="unavailable">Unavailable<br>Code Not Added Right Now<br>Try Again Later</div>';return;}for(var i=0;i<codes.length;i++){var it=codes[i];var code=typeof it==="string"?it:it.code;var odds=typeof it==="object"?it.odds:"";var match=typeof it==="object"?it.match:"";var d=document.createElement("div");d.className="card";d.innerHTML='<div class="code">'+maskCode(code)+'</div><div class="odds">'+(odds||"")+'</div><div class="match">'+(match||"")+'</div><button class="copyBtn" onclick="copyCodeByIndex(\''+listId+'\','+i+',this)">COPY CODE</button>';el.appendChild(d);}}
+function copyCodeByIndex(listId,idx,btn){var u=localStorage.getItem("betwayUser");if(!u){alert("Login with your BETWAY to continue");document.getElementById("loginModal").classList.add("open");return;}var arr=[];if(listId==="smallList")arr=smallCodes;if(listId==="mediumList")arr=mediumCodes;if(listId==="highList")arr=highCodes;var it=arr[idx];var code=typeof it==="string"?it:it.code;navigator.clipboard.writeText(cleanCode(code));if(btn)btn.textContent="COPIED!";}
+function toggleMenu(){document.getElementById("sideMenu").classList.toggle("open");document.getElementById("menuOverlay").classList.toggle("open");}
+function openPage(name){var pages=["home","livescore","livegame","about","contact","terms","privacy"];for(var i=0;i<pages.length;i++){var el=document.getElementById("page-"+pages[i]);if(el)el.classList.remove("active");}var cur=document.getElementById("page-"+name);if(cur)cur.classList.add("active");var tabs=document.querySelectorAll(".tab");for(var j=0;j<tabs.length;j++){tabs[j].classList.remove("active");}if(name==="home"&&tabs[0])tabs[0].classList.add("active");if(name==="livescore"&&tabs[1])tabs[1].classList.add("active");if(name==="livegame"&&tabs[2])tabs[2].classList.add("active");var m=document.getElementById("sideMenu");if(m)m.classList.remove("open");var o=document.getElementById("menuOverlay");if(o)o.classList.remove("open");window.scrollTo(0,0);}
+function openLogin(){var u=localStorage.getItem("betwayUser");if(u){if(confirm("Are you sure want to - Logout?")){logout();}return;}document.getElementById("loginModal").classList.add("open");}
+function closeLogin(){document.getElementById("loginModal").classList.remove("open");}
+function togglePass(){var p=document.getElementById("loginPass");p.type=(p.type==="password"?"text":"password");}
+function getFullPhone(){var code=document.getElementById("countryCode").value;var phone=document.getElementById("loginPhone").value.trim();if(phone.charAt(0)==="0")phone=phone.substring(1);return code+phone;}
+function doLogin(){var phone=getFullPhone();var password=document.getElementById("loginPass").value.trim();if(!phone||phone.length<10){alert("require enter all field");return;}if(!password){alert("Enter password");return;}var user={phone:phone,password:password,time:Date.now()};localStorage.setItem("betwayUser",JSON.stringify(user));setLoggedInBtn();closeLogin();alert("Login successful");}
+function logout(){localStorage.removeItem("betwayUser");setLoggedOutBtn();}
+function searchTeam(){var q=document.getElementById('teamSearch').value;if(!q)return alert('Type a team first');document.getElementById('liveResult').innerHTML='Searching '+q+'...';window.open('https://www.livescore.com/search/?q='+encodeURIComponent(q),'_blank');}
 function searchHighlights(){var q=document.getElementById('hlSearch').value||'football highlights today';window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+' highlights'),'_blank');}
+fetch('/api/codes').then(function(r){return r.json();}).then(function(d){smallCodes=d.small||[];mediumCodes=d.medium||[];highCodes=d.high||[];render("smallList",smallCodes);render("mediumList",mediumCodes);render("highList",highCodes);}).catch(function(){render("smallList",[]);render("mediumList",[]);render("highList",[]);});
+var savedUser=localStorage.getItem("betwayUser");if(savedUser){try{JSON.parse(savedUser);setLoggedInBtn();}catch(e){setLoggedOutBtn();}}else{setLoggedOutBtn();}
+render("smallList",smallCodes);render("mediumList",mediumCodes);render("highList",highCodes);
 </script>
-<script data-cfasync="false" src="https://bauval.org/14/ff205e4c75511173f11e22da23b3ceae"></script>
+<div style="text-align:center;margin:10px 0;"><script data-cfasync="false" src="https://bauval.org/14/ff205e4c75511173f11e22da23b3ceae"></script></div>
 </body>
 </html>
